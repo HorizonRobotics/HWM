@@ -1609,7 +1609,7 @@ const content = {
   ],
   "benchmarkGroups": [
     {
-      "name": "Versatility",
+      "name": "General manipulation",
       "description": "Execution of complex, multi-stage, and long-horizon tasks.",
       "benchmarks": "RoboDojo · Mind2Act",
       "panels": [
@@ -1823,7 +1823,7 @@ const content = {
               61.6
             ]
           ],
-          "hwm": 63.24
+          "hwm": 64.10
         }
       ]
     },
