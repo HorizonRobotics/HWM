@@ -1609,7 +1609,7 @@ const content = {
   ],
   "benchmarkGroups": [
     {
-      "name": "Complexity",
+      "name": "Versatility",
       "description": "Execution of complex, multi-stage, and long-horizon tasks.",
       "benchmarks": "RoboDojo · Mind2Act",
       "panels": [
