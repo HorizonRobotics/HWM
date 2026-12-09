@@ -856,6 +856,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
   if (!episodes.length || !toolbar || !host || !paperView) return;
 
   const narrowMQ = window.matchMedia('(max-width: 780px)');
+  const compactScreen = window.matchMedia(`${narrowMQ.media}, (orientation: landscape) and (pointer: coarse) and (max-height: 520px)`);
   const isStillMode = () => STATIC_CHARTS || prefersReducedMotion.matches;
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -884,7 +885,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
   const NJ = episodes[0].stateInit.length;
   const NGrip = 2;
 
-  let viewMode = 'dynamic'; // 'dynamic' | 'paper'
+  let viewMode; // 'dynamic' | 'paper'
   let activeStage = 's3'; // 's1' | 's2' | 's3'
   let pinnedEp = null; // null = auto-cycle across episodes, or 0..N-1 when user clicks a chip
   let userPaused = false;
@@ -2422,10 +2423,17 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
     syncViewMode();
   });
 
-  // Initial mount & observers
+  function useLayoutDefault() {
+    viewMode = compactScreen.matches ? 'paper' : 'dynamic';
+    hideChartTip();
+    syncViewMode();
+  }
+
+  // Keep manual selections until the viewport crosses into the other layout.
   syncTrainStageUI();
-  syncViewMode();
-  renderStillFrame(0);
+  useLayoutDefault();
+  if (viewMode === 'dynamic') renderStillFrame(0);
+  compactScreen.addEventListener('change', useLayoutDefault);
 
   if ('ResizeObserver' in window) {
     let lastSig = '';
@@ -2454,7 +2462,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
 
   if (!STATIC_CHARTS && 'IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) loadVideos();
+      if (viewMode === 'dynamic' && entries.some(e => e.isIntersecting)) loadVideos();
     }, {rootMargin: '600px 0px'}).observe(host);
 
     new IntersectionObserver(entries => {
@@ -2466,7 +2474,8 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
     }, {threshold: [0, 0.15, 0.35, 0.55, 0.8]}).observe(host);
 
     const onMotionChange = () => {
-      if (pauseBtn) pauseBtn.hidden = viewMode === 'paper' || isStillMode();
+      if (viewMode === 'paper') return;
+      if (pauseBtn) pauseBtn.hidden = isStillMode();
       if (isStillMode()) {
         stopLoop();
         renderStillFrame(curK >= 0 ? curK : 0);
