@@ -186,11 +186,11 @@ const content = {
     "poster": "assets/media/release/s01-opening-release-hold.jpg"
   },
   "release": {
-    "video": "assets/media/release/hwm0-release-v2.mp4",
+    "video": "assets/media/release/hwm0-overview-bgm-720p.mp4",
     "sources": {
-      "1080p": "assets/media/release/hwm0-release-1080p.mp4",
-      "720p": "assets/media/release/hwm0-release-v2.mp4",
-      "480p": "assets/media/release/hwm0-release-v2-480p.mp4"
+      "1080p": "assets/media/release/hwm0-overview-bgm-1080p.mp4",
+      "720p": "assets/media/release/hwm0-overview-bgm-720p.mp4",
+      "480p": "assets/media/release/hwm0-overview-bgm-480p.mp4"
     },
     "poster": "assets/media/release/hwm0-release-v2.jpg",
     "label": "HWM-0 overview film: unified world modeling, eight benchmarks, instruction following, and real-robot execution"
