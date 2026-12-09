@@ -1,0 +1,115 @@
+{
+  "eef20": {
+    "gripper_stats": {
+      "mean": [
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5
+      ]
+    },
+    "xyz_stats": {
+      "mean": [
+        -0.18641483164949074,
+        0.0407089534252922,
+        0.4724370382034244,
+        0.1786463170746228,
+        -0.013161093866000617,
+        0.6161145836724192
+      ],
+      "std": [
+        0.1231311422410687,
+        0.11075567451258034,
+        0.25088933549776266,
+        0.17238344680378556,
+        0.1373049086855534,
+        0.31983880018326977
+      ]
+    }
+  },
+  "osc11_statistics": {
+    "command": {
+      "mean": [
+        0.0038547312069442266,
+        -0.0028865460839399572,
+        -0.01796727322802248,
+        0.0007934822948189841,
+        -0.005880065733800638,
+        0.0004753133524470968,
+        -0.1210566426578286,
+        0.055987004783296684,
+        0.004798826552730381,
+        0.00041241235269928717,
+        -0.5995783857378143
+      ],
+      "normalization": "zscore",
+      "std": [
+        0.354728275395849,
+        0.2768458874668994,
+        0.29301537790822124,
+        0.07484035075135817,
+        0.0934209688820507,
+        0.08911817410234149,
+        0.9926456010421921,
+        0.2720432712005353,
+        0.22988620137512397,
+        0.16907658095430325,
+        0.8003160371728388
+      ]
+    },
+    "world_base": {
+      "clip": false,
+      "mean": [
+        2.658416503022567,
+        -2.2956822540622555,
+        0.5760620050882602
+      ],
+      "std": [
+        1.6799021841709791,
+        1.4281013089432693,
+        1.7599725393906496
+      ]
+    }
+  },
+  "sample_defaults": {
+    "camera_description": "The video is a synchronized composite of the main external camera, the wrist camera, and the auxiliary external camera. Main view on top, wrist at bottom left, auxiliary external view at bottom right.",
+    "robot_embodiment": "Franka Panda single-arm robot with a 7-DoF arm and a parallel gripper."
+  },
+  "text": {
+    "user_prompt_template": "\nRobot embodiment: {robot_embodiment}\nCamera: {camera_description}",
+    "system_prompt": "Describe the main content and theme of the video.",
+    "optional_separator": "\n",
+    "assistant_prompt_template": "<think>\n</think>",
+    "observation_prompt": "Current observation:",
+    "max_pixels": 200704,
+    "tokenizer_max_len": 4096
+  },
+  "observed_to_tool": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.097
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}
