@@ -4074,7 +4074,7 @@ html:has(#overview-dialog[open]) { overflow: hidden; }
 }
 
 @container scaling (max-width: 24rem) {
-  .b-cell .scaling-panel-legend {
+  .c-cell .scaling-panel-legend {
     display: grid;
     grid-template: repeat(2, auto) / repeat(2, max-content);
     grid-auto-flow: column;
@@ -4083,8 +4083,8 @@ html:has(#overview-dialog[open]) { overflow: hidden; }
 }
 .scale-fit { font-size: 11px; fill: var(--muted); }
 .scale-trace-key { width: 20px; height: 12px; flex: none; }
-.b-cell .scaling-panel-legend { gap: 3px 8px; }
-.b-cell .scaling-legend-note { gap: 3px; }
+.c-cell .scaling-panel-legend { gap: 3px 8px; }
+.c-cell .scaling-legend-note { gap: 3px; }
 
 .scaling-panel-legend .legend-btn {
   padding: 2px 8px;

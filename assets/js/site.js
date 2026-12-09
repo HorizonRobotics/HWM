@@ -3621,7 +3621,7 @@ if (content.scaling?.checkpoints?.length) {
   const ckpts = sc.checkpoints;
   let pinnedCkptIdx = null; // null = All, or 0..4
   let hoveredCkptIdx = null; // transient hover index 0..4
-  let spotlightPanelC = null; // null | series.id
+  let spotlightPanelB = null; // null | series.id
   let spotlightPanelD = null; // null | series.id
   const matrixPanelControllers = [];
 
@@ -3654,7 +3654,7 @@ if (content.scaling?.checkpoints?.length) {
     syncActiveCheckpointVisuals();
   }
 
-  // Shared log-x mapping across [1800, 115000] hours
+  // Shared log-x mapping across [1750, 115000] hours
   const LOG_MIN = Math.log10(1750);
   const LOG_MAX = Math.log10(115000);
   function logX(hours, padL, plotW) {
@@ -3681,7 +3681,7 @@ if (content.scaling?.checkpoints?.length) {
     return len;
   }
 
-  // Both open-loop panels share exposure coordinates and a log-log power-law fit.
+  // Both open-loop panels share exposure coordinates; Figure 7 uses different MSE axes.
   function mountOpenLoopPanel(article, cfg) {
     const isMean = Boolean(cfg.meanMse);
     const pts = sc.egoAction.points.map((point, i) =>
@@ -3700,9 +3700,9 @@ if (content.scaling?.checkpoints?.length) {
       chartHost.innerHTML = '';
       const {W, padL, padR, padT, plotH, bottom, H, plotW} = plotSize(chartHost);
 
-      const logYMin = Math.log10(cfg.range[0]);
-      const logYMax = Math.log10(cfg.range[1]);
-      const yOf = mse => bottom - ((Math.log10(mse) - logYMin) / (logYMax - logYMin)) * plotH;
+      const scaleY = cfg.yScale === 'log' ? Math.log : value => value;
+      const [yMin, yMax] = cfg.range.map(scaleY);
+      const yOf = mse => bottom - (scaleY(mse) - yMin) / (yMax - yMin) * plotH;
 
       const svg = svgEl('svg', {
         class: 'scaling-plot',
@@ -3751,12 +3751,16 @@ if (content.scaling?.checkpoints?.length) {
 
       const crosshair = svgEl('line', {x1: padL, x2: padL, y1: padT, y2: bottom, class: 'scale-crosshair'}, svg);
 
-      // Fit line from first actual hour to last actual hour
+      // The fit is straight only on log-log axes. Sample at equal log-hour intervals.
       const fitFn = h => cfg.fit.a * Math.pow(h, cfg.fit.b);
-      const x0 = logX(pts[0].hours, padL, plotW);
-      const x1 = logX(pts[pts.length - 1].hours, padL, plotW);
+      const firstHour = pts[0].hours, lastHour = pts[pts.length - 1].hours;
+      const segments = cfg.yScale === 'log' ? 1 : 32;
+      const fitPath = Array.from({length: segments + 1}, (_, i) => {
+        const h = firstHour * (lastHour / firstHour) ** (i / segments);
+        return (i ? 'L' : 'M') + logX(h, padL, plotW).toFixed(2) + ' ' + yOf(fitFn(h)).toFixed(2);
+      }).join('');
       const fitLine = svgEl('path', {
-        d: `M${x0.toFixed(2)} ${yOf(fitFn(pts[0].hours)).toFixed(2)} L${x1.toFixed(2)} ${yOf(fitFn(pts[pts.length - 1].hours)).toFixed(2)}`,
+        d: fitPath,
         fill: 'none',
         stroke: CHART_COLORS.hwm,
         'stroke-width': '2.2'
@@ -3858,7 +3862,7 @@ if (content.scaling?.checkpoints?.length) {
     });
   }
 
-  // Build Panel (c) or (d): Two-series closed-loop scaling panel
+  // Build Panel (b) or (d): Two-series closed-loop scaling panel
   function mountClosedLoopPanel(article, cfg, getSpotlight, setSpotlight) {
     const heading = article.querySelector('h4');
     article.innerHTML = '';
@@ -4093,8 +4097,8 @@ if (content.scaling?.checkpoints?.length) {
   const panelC = document.querySelector('.c-cell .scaling-panel');
   const panelD = document.querySelector('.d-cell .scaling-panel');
   if (panelA) mountOpenLoopPanel(panelA, sc.egoAction);
-  if (panelB) mountOpenLoopPanel(panelB, sc.outDomainOpen);
-  if (panelC) mountClosedLoopPanel(panelC, sc.inDomainClosed, () => spotlightPanelC, v => { spotlightPanelC = v; });
+  if (panelB) mountClosedLoopPanel(panelB, sc.inDomainClosed, () => spotlightPanelB, v => { spotlightPanelB = v; });
+  if (panelC) mountOpenLoopPanel(panelC, sc.outDomainOpen);
   if (panelD) mountClosedLoopPanel(panelD, sc.outDomainClosed, () => spotlightPanelD, v => { spotlightPanelD = v; });
 
 

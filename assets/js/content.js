@@ -1682,79 +1682,6 @@ const content = {
       ]
     },
     {
-      "name": "Robustness",
-      "description": "Reliable execution under variations in observations and task conditions.",
-      "benchmarks": "LIBERO-Pro · LIBERO-Plus · RoboTwin 2.0",
-      "panels": [
-        {
-          "name": "RoboTwin 2.0",
-          "metric": "Mean of Clean and Random · Motubrain uses depth",
-          "decimals": 2,
-          "range": [
-            50,
-            100
-          ],
-          "ticks": [
-            50,
-            75,
-            100
-          ],
-          "baselines": [
-            [
-              "π0.5",
-              58.33
-            ],
-            [
-              "Motubrain 2.0",
-              87.29
-            ],
-            [
-              "CloudRobo-WM",
-              88.98
-            ],
-            [
-              "Noe-0-Preview",
-              90.87
-            ]
-          ],
-          "hwm": 91.35
-        },
-        {
-          "name": "LIBERO-Plus",
-          "metric": "Source-reported SR across seven perturbation categories",
-          "decimals": 1,
-          "range": [
-            75,
-            100
-          ],
-          "ticks": [
-            75,
-            87.5,
-            100
-          ],
-          "baselines": [
-            [
-              "Cosmos-Policy",
-              82.2
-            ],
-            [
-              "π0.5",
-              84.4
-            ],
-            [
-              "Qwen-RobotManip",
-              91.4
-            ],
-            [
-              "InternW0-Δ",
-              92.8
-            ]
-          ],
-          "hwm": 94.15
-        }
-      ]
-    },
-    {
       "name": "Generalization",
       "description": "Transfer across objects, environments, and novel task compositions.",
       "benchmarks": "RoboLab-120 · RoboCasa365",
@@ -1828,7 +1755,80 @@ const content = {
       ]
     },
     {
-      "name": "Dexterity",
+      "name": "Robustness",
+      "description": "Reliable execution under variations in observations and task conditions.",
+      "benchmarks": "LIBERO-Pro · LIBERO-Plus · RoboTwin 2.0",
+      "panels": [
+        {
+          "name": "RoboTwin 2.0",
+          "metric": "Mean of Clean and Random · Motubrain uses depth",
+          "decimals": 2,
+          "range": [
+            50,
+            100
+          ],
+          "ticks": [
+            50,
+            75,
+            100
+          ],
+          "baselines": [
+            [
+              "π0.5",
+              58.33
+            ],
+            [
+              "Motubrain 2.0",
+              87.29
+            ],
+            [
+              "CloudRobo-WM",
+              88.98
+            ],
+            [
+              "Noe-0-Preview",
+              90.87
+            ]
+          ],
+          "hwm": 91.35
+        },
+        {
+          "name": "LIBERO-Plus",
+          "metric": "Source-reported SR across seven perturbation categories",
+          "decimals": 1,
+          "range": [
+            75,
+            100
+          ],
+          "ticks": [
+            75,
+            87.5,
+            100
+          ],
+          "baselines": [
+            [
+              "Cosmos-Policy",
+              82.2
+            ],
+            [
+              "π0.5",
+              84.4
+            ],
+            [
+              "Qwen-RobotManip",
+              91.4
+            ],
+            [
+              "InternW0-Δ",
+              92.8
+            ]
+          ],
+          "hwm": 94.15
+        }
+      ]
+    },
+    {
+      "name": "Dexterous manipulation",
       "description": "Fine-grained manipulation, precise contact, and coordinated hand movements.",
       "benchmarks": "DexJoCo · HandsOn · Bench2Dex",
       "panels": [
@@ -2271,6 +2271,7 @@ const content = {
       100000
     ],
     "egoAction": {
+      "yScale": "linear",
       "title": "Action Prediction",
       "domain": "In-domain · Open-loop",
       "metric": "Normalized action MSE ↓",
@@ -2366,6 +2367,7 @@ const content = {
       ]
     },
     "outDomainOpen": {
+      "yScale": "log",
       "title": "Action Generalization",
       "domain": "Out-of-domain · Open-loop",
       "metric": "Normalized action MSE ↓",
@@ -2392,7 +2394,7 @@ const content = {
         "a": 0.09729,
         "b": -0.05746
       },
-      "referenceTraces": "assets/media/scaling/action-generalization-traces.png"
+      "referenceTraces": "assets/media/scaling/action-generalization-traces-blue.png"
     },
     "outDomainClosed": {
       "title": "Execution Generalization",
