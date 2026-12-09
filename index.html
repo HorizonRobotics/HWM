@@ -1,17 +1,497 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="HWM project homepage from Horizon Robotics.">
-  <title>HWM · Horizon Robotics</title>
-  <link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8"/>
+  <meta name="description" content="HWM-0: scaling robot learning through unified world modeling at Horizon Robotics."/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#415FD5"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling"/>
+  <meta property="og:description" content="Learning to understand, predict, and act from diverse physical experience."/>
+  <meta property="og:image" content="https://horizonrobotics.github.io/HWM/assets/media/overview/hwm-0-share.jpg"/>
+  <meta property="og:image:type" content="image/jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="HWM-0 technical report and a robot handling a garment"/>
+  <meta name="twitter:image:alt" content="HWM-0 technical report and a robot handling a garment"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="HWM-0: Scaling Robot Learning through Unified World Modeling"/>
+  <meta name="twitter:description" content="Learning to understand, predict, and act from diverse physical experience."/>
+  <meta name="twitter:image" content="https://horizonrobotics.github.io/HWM/assets/media/overview/hwm-0-share.jpg"/>
+  <title>HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23415FD5'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E"/>
+  <link rel="stylesheet" href="assets/vendor/plyr-3.8.5/plyr.css"/>
+  <link rel="stylesheet" href="assets/css/site.css?v=8b7e6dbf83"/>
 </head>
-<body>
-  <main>
-    <p class="team">Horizon Robotics</p>
-    <h1>HWM</h1>
-    <p>Project homepage coming soon.</p>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="nav over-hero">
+    <div class="wrap">
+      <a class="wordmark" href="#top" aria-label="HWM at Horizon Robotics">HWM<span class="wordmark-org"> @ Horizon Robotics</span></a>
+      <a class="contents-shortcut" href="#contents">Contents</a>
+      <nav class="nav-resources" aria-label="Horizon Robotics resources">
+        <a class="nav-link" href="https://horizonrobotics.github.io/robot_lab/main/index.html" target="_blank" rel="noopener">Robot Lab</a>
+        <a class="nav-link" href="https://github.com/HorizonRobotics/" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="hero">
+      <div class="hero-stage">
+        <div class="hero-intro">
+          <h1 class="report-title">HWM-0</h1>
+          <p class="report-name">Scaling Robot Learning through Unified World Modeling</p>
+          <p class="hero-positioning">Learning to understand, predict, and act from diverse physical experience.</p>
+          <p class="team">Horizon Robotics World Model Team</p>
+          <nav class="actions" aria-label="Project resources">
+            <a class="pill primary" id="project-report" hidden>Technical Report <span aria-hidden="true">↗</span></a>
+            <span class="report-pending" role="link" aria-disabled="true">Technical Report <span class="resource-status">Coming soon</span></span>
+            <a class="pill" href="https://github.com/HorizonRobotics/HWM">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://huggingface.co/collections/HorizonRobotics/hwm">Models <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://platform.horizon-labs.horizon.auto/docs/hwm-0/">API <span aria-hidden="true">↗</span></a>
+            <a class="pill" id="overview-link" href="assets/media/release/hwm0-release-v2.mp4" aria-label="Watch the HWM-0 overview video"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5z"/></svg> Video</a>
+          </nav>
+        </div>
+        <div class="hero-shot">
+          <video class="hero-backdrop" aria-hidden="true" muted playsinline preload="none" poster="assets/media/release/s01-opening-release-hold.jpg"></video>
+        </div>
+        <a class="hero-scroll" href="#research-content" aria-label="Scroll to Introduction"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
+        <button type="button" class="hero-motion" aria-label="Play opening video" hidden><span aria-hidden="true">▷</span> <span>Play</span></button>
+      </div>
+    </header>
+
+    <div class="research-layout" id="research-content">
+      <aside class="contents-rail" id="contents">
+        <details class="section-index" open>
+          <summary>On this page <span class="current-section" aria-hidden="true"></span></summary>
+          <nav aria-label="On this page">
+            <a href="#introduction">Introduction</a>
+            <a href="#model">HWM-0 Model</a>
+            <a href="#world">Unified Learning from Diverse Experience</a>
+            <a href="#performance">Robot Capabilities and Scaling</a>
+            <a href="#benchmarks" class="subsection-link">Generalist Robot Capabilities</a>
+            <a href="#scaling" class="subsection-link">Scaling with Human Experience</a>
+            <a href="#instructions">Unified Instruction Following</a>
+            <a href="#embodied-understanding" class="subsection-link">Embodied Understanding</a>
+            <a href="#unified-if" class="subsection-link">Instruction-Conditioned World Prediction</a>
+            <a href="#world-prediction-if" class="subsection-link">Comparing Prediction and Execution</a>
+            <a href="#action-execution-if" class="subsection-link">Instruction-Conditioned Robot Execution</a>
+            <a href="#real">Real-World Robot Evaluation</a>
+            <a href="#dexterity" class="subsection-link">Dexterous Physical Interactions</a>
+            <a href="#agent-execution" class="subsection-link">Agent-Guided Physical Execution</a>
+            <a href="#droid-real" class="subsection-link">Generalist Real-World Manipulation</a>
+            <a href="#citation">Citation</a>
+          </nav>
+        </details>
+      </aside>
+
+      <div class="research-sections">
+        <section class="section" id="introduction" aria-labelledby="introduction-title">
+          <div class="wrap">
+            <div class="heading">
+              <h2 id="introduction-title">Introduction</h2>
+            </div>
+            <div class="intro-copy">
+              <p><strong>HWM-0</strong> is a unified world model for scalable robot learning. It learns from human videos, robot demonstrations, and simulated interactions through embodied understanding, world prediction, and action generation.</p>
+              <p>Consider what a robot can learn from watching someone hang a shirt. Despite differences in embodiment and action representation, similar physical interactions share underlying structures in task semantics, visual dynamics, and task-space motion.</p>
+              <p>By learning these shared structures within a unified framework, HWM-0 turns diverse physical experience into actionable knowledge for robots.</p>
+            </div>
+            <ul class="overview" aria-label="Research contributions">
+              <li>
+                <a href="#world">
+                  <strong>Unified Learning <span aria-hidden="true">↓</span></strong>
+                  <span class="overview-copy">Acquiring broad robot capabilities from diverse physical experience across data sources and embodiments.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#scaling">
+                  <strong>Scalable Robot Learning <span aria-hidden="true">↓</span></strong>
+                  <span class="overview-copy">Improving action prediction, robot execution, and generalization as human experience scales.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#instructions">
+                  <strong>Unified Instruction Following <span aria-hidden="true">↓</span></strong>
+                  <span class="overview-copy">Following task intent across embodied understanding, world prediction, and robot execution.</span>
+                </a>
+              </li>
+            </ul>
+            <noscript>
+              <p class="noscript-note">Enable JavaScript to view interactive video comparisons, benchmark charts, and real-world robot demonstrations.</p>
+            </noscript>
+          </div>
+        </section>
+
+        <section class="section" id="model">
+          <div class="wrap">
+            <div class="heading">
+              <h2 id="overview-title">HWM-0 Model</h2>
+              <p>HWM-0 integrates embodied understanding, world prediction, and action generation within a unified architecture. Semantic representations guide both predictive branches, while predictive visual features inform robot actions.</p>
+            </div>
+            <figure class="model-diagram" id="model-diagram" aria-labelledby="overview-title">
+              <div class="arch-toolbar" id="arch-toolbar" role="toolbar" aria-label="Architecture rollout controls" hidden>
+                <div class="arch-episode-group" id="arch-episode-group" role="group" aria-label="Task rollout episode"></div>
+                <div class="arch-toolbar-end">
+                  <div class="metric-switch arch-stage-switch" id="arch-stage-switch" role="group" aria-label="Training stage">
+                    <button type="button" class="metric-btn" data-arch-stage="s1" aria-pressed="false">Stage 1</button>
+                    <button type="button" class="metric-btn" data-arch-stage="s2" aria-pressed="false">Stage 2</button>
+                    <button type="button" class="metric-btn active" data-arch-stage="s3" aria-pressed="true">Stage 3</button>
+                  </div>
+                  <button type="button" class="arch-pause-btn" id="arch-pause-btn" aria-pressed="false">Pause</button>
+                  <div class="metric-switch arch-view-switch" role="group" aria-label="Diagram view mode">
+                    <button type="button" class="metric-btn active" data-arch-view="dynamic" aria-pressed="true">Dynamic rollout</button>
+                    <button type="button" class="metric-btn" data-arch-view="paper" aria-pressed="false">Report Fig. 2</button>
+                  </div>
+                </div>
+              </div>
+              <div class="arch-interactive" id="arch-interactive" hidden></div>
+              <a class="arch-figure-frame" id="arch-paper-view" href="assets/media/overview/model-architecture.png" target="_blank" rel="noopener" aria-label="View full-resolution architecture diagram in a new tab">
+                <img
+                  id="model-architecture-img"
+                  class="registered-media"
+                  src="assets/media/overview/model-architecture.png"
+                  width="3023"
+                  height="1412"
+                  alt="A vision-language model encodes the image and instruction. A video transformer predicts future frames, and an action transformer reads video features to predict motion. Two insets show token visibility and the time alignment of video and actions."/>
+              </a>
+              <figcaption id="model-architecture-caption"><strong>HWM-0 architecture.</strong> The vision-language model conditions both experts through cross-attention. At selected layers, action queries read video keys and values; the video expert does not read action tokens. The insets in Figure 2 of the report illustrate this dependency and how video positions align with the action sampling clock.</figcaption>
+            </figure>
+            <div class="arch-pillars" id="arch-pillars" aria-label="Architecture components">
+              <article class="arch-pillar branch-vlm">
+                <h3>Embodied Understanding</h3>
+                <p>Grounds task intent in the observed scene.</p>
+              </article>
+              <article class="arch-pillar branch-video">
+                <h3>World Prediction</h3>
+                <p>Predicts how the physical world evolves under the instruction.</p>
+              </article>
+              <article class="arch-pillar branch-action">
+                <h3>Action Generation</h3>
+                <p>Predicts robot actions conditioned on task semantics and predictive visual features.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="world" aria-labelledby="world-title">
+          <div class="wrap">
+            <div class="heading">
+              <h2 id="world-title"><span class="heading-phrase">Unified Learning</span> <span class="heading-phrase">from Diverse Experience</span></h2>
+              <p>HWM-0 learns how the world changes from video, and how to act from the motion and control signals available across human, robot, and simulated experience.</p>
+            </div>
+
+            <div class="experience-tabs" role="tablist" aria-label="Explore unified learning" hidden>
+              <button id="data-view-tab" role="tab" type="button" aria-controls="training-data-title">Training Data</button>
+              <button id="stages-view-tab" role="tab" type="button" aria-controls="training-stages-title">Three Training Stages</button>
+            </div>
+
+            <section id="training-data-title" class="experience-view" aria-label="Training Data">
+              <h3 class="subhead">Training Data</h3>
+              <div class="experience-spread">
+                <figure class="feature-film" hidden>
+                  <div id="ego-data-film"></div>
+                  <figcaption>Hand tracks and visual questions annotate a shirt-hanging demonstration.</figcaption>
+                </figure>
+                <dl class="source-key">
+                  <div>
+                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5.5a1.5 1.5 0 0 1 3 0V12 8.5a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-12.5 4l-3.5-4.8a1.5 1.5 0 0 1 2.2-2L7.5 14"/></svg>Human Videos</dt>
+                    <dd>Most of the recorded hours; estimated hand motion where available.</dd>
+                  </div>
+                  <div>
+                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="7" cy="6" r="2.5"/><circle cx="13" cy="16" r="2.5"/><path d="m6.8 8.5 4.3 6M9.3 7l4.7 6.7M9.5 5.5l6.6-1.6 2 2-1.8 2-6.9-.5M18 5.8h2.5l1.5 1.7m-3.8-.4 1 3M11.5 18l-2 3h7l-2-3M7 21h12"/></svg>Robot Demonstrations</dt>
+                    <dd>Camera views paired with measured motion and robot control commands.</dd>
+                  </div>
+                  <div>
+                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3L12 2.5Zm0 9.6 8.5-4.8M12 12.1 3.5 7.3M12 12.1v9.4"/></svg>Simulated Interactions</dt>
+                    <dd>Rendered scenes paired with known states and actions.</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+
+            <section id="training-stages-title" class="experience-view" aria-label="Three Training Stages">
+              <h3 class="subhead">Three Training Stages</h3>
+              <div class="experience-spread">
+                <figure class="feature-film" hidden>
+                  <div id="unified-model-film"></div>
+                  <figcaption>Clothing manipulation across human video, real robots, and simulation.</figcaption>
+                </figure>
+                <ol class="training-stages" role="list">
+                  <li><span aria-hidden="true">01</span><strong>Embodied Understanding</strong><p>Identify objects, spatial relations, and task progress.</p></li>
+                  <li><span aria-hidden="true">02</span><strong>World Prediction</strong><p>Predict future frames from the scene and instruction, without action labels.</p></li>
+                  <li><span aria-hidden="true">03</span><strong>World-Action Learning</strong><p>Jointly predict frames and actions using available motion and control signals.</p></li>
+                </ol>
+              </div>
+            </section>
+
+            <figure class="corpus-totals">
+              <figcaption><strong>Mid-training corpus</strong> Processed, annotated, and quality-checked across all three sources.</figcaption>
+              <div class="corpus-values">
+                <dl aria-label="Physical experience">
+                  <div><dt>Interaction hours</dt><dd>100K<span>+</span></dd></div>
+                  <div><dt>Episodes</dt><dd>5.6M<span>+</span></dd></div>
+                  <div><dt>Tasks</dt><dd>16K<span>+</span></dd></div>
+                </dl>
+                <dl aria-label="Semantic supervision">
+                  <div><dt>Q&amp;A records</dt><dd>119M<span>+</span></dd></div>
+                  <div><dt>Labeled subtask spans</dt><dd>26.8M<span>+</span></dd></div>
+                </dl>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section alt" id="performance" aria-labelledby="evaluation-title">
+          <div class="wrap">
+            <div class="heading">
+              <h2 id="evaluation-title">Robot Capabilities and Scaling</h2>
+              <p>We examine the breadth of robot capabilities acquired through unified learning and how these capabilities evolve with increasing training experience.</p>
+            </div>
+            <section id="benchmarks" aria-labelledby="benchmark-title">
+              <h3 class="subhead" id="benchmark-title">Generalist Robot Capabilities</h3>
+              <p class="evaluation-intro">We evaluate HWM-0 across four dimensions of robot capability: complexity, robustness, generalization, and dexterity. HWM-0 achieves state-of-the-art performance on multiple benchmarks across these dimensions.</p>
+              <figure class="bench-figure" aria-label="Aggregate success rates across eight simulation benchmarks">
+                <div class="bench-toolbar" role="toolbar" aria-label="Benchmark chart controls">
+                  <div class="bench-filters" id="bench-filters" role="group" aria-label="Filter benchmark categories"></div>
+                  <label class="bench-highlight">Highlight policy
+                    <select id="bench-highlight">
+                      <option value="all">All policies</option>
+                      <option value="pi05">π0.5</option>
+                      <option value="best">Top shown baseline</option>
+                      <option value="hwm">HWM-0</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="bench" id="bench"></div>
+              </figure>
+            </section>
+            <section id="scaling" aria-labelledby="scaling-title">
+              <h3 class="subhead" id="scaling-title">Scaling with Human Experience</h3>
+              <p class="evaluation-intro">With the robot dataset held fixed, increasing egocentric training data improves action prediction, closed-loop execution, and generalization. We observe gains both within and beyond the mid-training distribution.</p>
+              <figure class="scaling-figure" id="scaling-matrix-figure" aria-label="Scaling matrix: in-domain and out-of-domain, open-loop and closed-loop">
+                <div class="scaling-matrix">
+                  <div class="scaling-cell a-cell">
+                    <div class="scaling-domain">Open-loop · In-domain</div>
+                    <article class="scaling-panel" aria-labelledby="scale-a">
+                      <h4 id="scale-a"><span>(a)</span> Action Prediction</h4>
+                      <div class="scaling-panel-legend"><span class="scaling-legend-note"><i class="scale-swatch-line" style="background:var(--blue)"></i>Power-law fit</span></div>
+                      <svg class="scaling-plot" viewBox="0 0 430 204" role="img" aria-label="Action Prediction" xmlns="http://www.w3.org/2000/svg"><title>Action Prediction</title><desc>Normalized action MSE: 2k 0.1173, 5k 0.1108, 20k 0.1056, 50k 0.1021, 100k 0.0988.</desc><text class="scale-fit" x="414" y="12" text-anchor="end">MSE(h) = 0.161178 × h<tspan baseline-shift="super" font-size="75%">−0.042536</tspan></text><text class="scale-axis-title scale-y-title" transform="translate(12 93) rotate(-90)" text-anchor="middle">Normalized action MSE ↓</text><line x1="58" y1="158.33" x2="414" y2="158.33" class="scale-gridline"/><text x="51" y="161.83" class="scale-tick" text-anchor="end">0.095</text><line x1="58" y1="130.82" x2="414" y2="130.82" class="scale-gridline"/><text x="51" y="134.32" class="scale-tick" text-anchor="end">0.100</text><line x1="58" y1="104.66" x2="414" y2="104.66" class="scale-gridline"/><text x="51" y="108.16" class="scale-tick" text-anchor="end">0.105</text><line x1="58" y1="79.71" x2="414" y2="79.71" class="scale-gridline"/><text x="51" y="83.21" class="scale-tick" text-anchor="end">0.110</text><line x1="58" y1="55.88" x2="414" y2="55.88" class="scale-gridline"/><text x="51" y="59.38" class="scale-tick" text-anchor="end">0.115</text><line x1="58" y1="33.06" x2="414" y2="33.06" class="scale-gridline"/><text x="51" y="36.56" class="scale-tick" text-anchor="end">0.120</text><line x1="69.36" y1="164" x2="69.36" y2="168" class="scale-axis"/><text x="69.36" y="181" class="scale-tick" text-anchor="middle">2k</text><line x1="147.30" y1="164" x2="147.30" y2="168" class="scale-axis"/><text x="147.30" y="181" class="scale-tick" text-anchor="middle">5k</text><line x1="265.21" y1="164" x2="265.21" y2="168" class="scale-axis"/><text x="265.21" y="181" class="scale-tick" text-anchor="middle">20k</text><line x1="343.15" y1="164" x2="343.15" y2="168" class="scale-axis"/><text x="343.15" y="181" class="scale-tick" text-anchor="middle">50k</text><line x1="402.11" y1="164" x2="402.11" y2="168" class="scale-axis"/><text x="402.11" y="181" class="scale-tick" text-anchor="middle">100k</text><path class="scale-axis" fill="none" d="M58 22V164H414"/><text class="scale-axis-title" x="236" y="199" text-anchor="middle">Human Data Scale (hours)</text><path fill="none" stroke="#415FD5" stroke-width="2.2" d="M67.01 47.60L401.18 137.21"/><circle cx="67.01" cy="45.14" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 2k: 0.1173</title></circle><text class="scale-value" fill="#2E46A8" x="74.00" y="36.14" text-anchor="middle">0.1173</text><circle cx="160.46" cy="75.83" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 5k: 0.1108</title></circle><text class="scale-value" fill="#2E46A8" x="160.46" y="66.83" text-anchor="middle">0.1108</text><circle cx="262.86" cy="101.44" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 20k: 0.1056</title></circle><text class="scale-value" fill="#2E46A8" x="262.86" y="92.44" text-anchor="middle">0.1056</text><circle cx="344.88" cy="119.83" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 50k: 0.1021</title></circle><text class="scale-value" fill="#2E46A8" x="344.88" y="110.83" text-anchor="middle">0.1021</text><circle cx="401.18" cy="137.43" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 100k: 0.0988</title></circle><text class="scale-value" fill="#2E46A8" x="401.18" y="128.43" text-anchor="middle">0.0988</text></svg>
+                    </article>
+                  </div>
+                  <div class="scaling-cell b-cell">
+                    <div class="scaling-domain">Open-loop · Out-of-domain</div>
+                    <article class="scaling-panel" aria-labelledby="scale-b">
+                      <h4 id="scale-b"><span>(b)</span> Action Generalization</h4>
+                      <div class="scaling-panel-legend"><span class="scaling-legend-note"><svg class="scale-trace-key" viewBox="0 0 20 12" fill="#7154B8" aria-hidden="true"><path d="M0 6H20" stroke="#7154B8" stroke-width="2" stroke-dasharray="4 2"/><path d="M10 2 L14 10 H6 Z"/></svg>PiperX (Unseen)</span><span class="scaling-legend-note"><svg class="scale-trace-key" viewBox="0 0 20 12" fill="#B5A1D5" aria-hidden="true"><path d="M0 6H20" stroke="#B5A1D5" stroke-width="2" stroke-dasharray="4 2"/><rect x="7" y="3" width="6" height="6"/></svg>KUKA</span><span class="scaling-legend-note"><svg class="scale-trace-key" viewBox="0 0 20 12" fill="#7154B8" aria-hidden="true"><path d="M0 6H20" stroke="#7154B8" stroke-width="2"/><circle cx="10" cy="6" r="3.3"/></svg>Flexiv</span><span class="scaling-legend-note"><svg class="scale-trace-key" viewBox="0 0 20 12" fill="#415FD5" aria-hidden="true"><path d="M0 6H20" stroke="#415FD5" stroke-width="2"/><circle cx="10" cy="6" r="3.3"/></svg>Mean</span></div>
+                      <svg class="scaling-plot" viewBox="0 0 430 204" role="img" aria-label="Action Generalization" xmlns="http://www.w3.org/2000/svg"><title>Action Generalization</title><desc>Mean normalized action MSE: 2k 0.0625, 5k 0.0600, 20k 0.0553, 50k 0.0511, 100k 0.0509.</desc><text class="scale-fit" x="414" y="12" text-anchor="end">MSE(h) = 0.09729 × h<tspan baseline-shift="super" font-size="75%">−0.05746</tspan></text><text class="scale-axis-title scale-y-title" transform="translate(12 93) rotate(-90)" text-anchor="middle">Normalized action MSE ↓</text><line x1="58" y1="159.94" x2="414" y2="159.94" class="scale-gridline"/><text x="51" y="163.44" class="scale-tick" text-anchor="end">0.03</text><line x1="58" y1="125.52" x2="414" y2="125.52" class="scale-gridline"/><text x="51" y="129.02" class="scale-tick" text-anchor="end">0.04</text><line x1="58" y1="98.81" x2="414" y2="98.81" class="scale-gridline"/><text x="51" y="102.31" class="scale-tick" text-anchor="end">0.05</text><line x1="58" y1="76.99" x2="414" y2="76.99" class="scale-gridline"/><text x="51" y="80.49" class="scale-tick" text-anchor="end">0.06</text><line x1="58" y1="42.57" x2="414" y2="42.57" class="scale-gridline"/><text x="51" y="46.07" class="scale-tick" text-anchor="end">0.08</text><line x1="69.36" y1="164" x2="69.36" y2="168" class="scale-axis"/><text x="69.36" y="181" class="scale-tick" text-anchor="middle">2k</text><line x1="147.30" y1="164" x2="147.30" y2="168" class="scale-axis"/><text x="147.30" y="181" class="scale-tick" text-anchor="middle">5k</text><line x1="265.21" y1="164" x2="265.21" y2="168" class="scale-axis"/><text x="265.21" y="181" class="scale-tick" text-anchor="middle">20k</text><line x1="343.15" y1="164" x2="343.15" y2="168" class="scale-axis"/><text x="343.15" y="181" class="scale-tick" text-anchor="middle">50k</text><line x1="402.11" y1="164" x2="402.11" y2="168" class="scale-axis"/><text x="402.11" y="181" class="scale-tick" text-anchor="middle">100k</text><path class="scale-axis" fill="none" d="M58 22V164H414"/><text class="scale-axis-title" x="236" y="199" text-anchor="middle">Human Data Scale (hours)</text><image href="assets/media/scaling/action-generalization-traces.png" x="58" y="22" width="356" height="142" preserveAspectRatio="none" aria-hidden="true"/><path fill="none" stroke="#415FD5" stroke-width="2.2" d="M67.01 71.23L401.18 98.24"/><circle cx="67.01" cy="72.11" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 2k: 0.0625</title></circle><text class="scale-value" fill="#2E46A8" x="74.00" y="63.11" text-anchor="middle">0.0625</text><circle cx="160.46" cy="76.99" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 5k: 0.0600</title></circle><text class="scale-value" fill="#2E46A8" x="160.46" y="91.99" text-anchor="middle">0.0600</text><circle cx="262.86" cy="86.75" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 20k: 0.0553</title></circle><text class="scale-value" fill="#2E46A8" x="262.86" y="77.75" text-anchor="middle">0.0553</text><circle cx="344.88" cy="96.21" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 50k: 0.0511</title></circle><text class="scale-value" fill="#2E46A8" x="344.88" y="111.21" text-anchor="middle">0.0511</text><circle cx="401.18" cy="96.68" r="4.2" fill="#415FD5" stroke="#fff"><title>Checkpoint 100k: 0.0509</title></circle><text class="scale-value" fill="#2E46A8" x="401.18" y="87.68" text-anchor="middle">0.0509</text></svg>
+                    </article>
+                  </div>
+                  <div class="scaling-cell c-cell">
+                    <div class="scaling-domain">Closed-loop · In-domain</div>
+                    <article class="scaling-panel" aria-labelledby="scale-c">
+                      <h4 id="scale-c"><span>(c)</span> Robot Performance</h4>
+                      <svg class="scaling-plot" viewBox="0 0 430 236" role="img" aria-label="In-domain robot performance" xmlns="http://www.w3.org/2000/svg"><title>In-domain robot performance</title><desc>RoboCasa (Atomic): 33.67, 36.44, 38.67, 39, 40.89 percent at 2k, 5k, 20k, 50k, 100k target hours. RoboDojo: 5.45, 9.38, 12.73, 14.95, 16.48 percent at 2k, 5k, 20k, 50k, 100k target hours.</desc><text class="scale-axis-title scale-y-title" transform="translate(12 121) rotate(-90)" text-anchor="middle">Success rate (%) ↑</text><line x1="58.00" y1="194.00" x2="408.00" y2="194.00" class="scale-gridline"/><text x="50.00" y="198.00" class="scale-tick" text-anchor="end">0%</text><line x1="58.00" y1="164.80" x2="408.00" y2="164.80" class="scale-gridline"/><text x="50.00" y="168.80" class="scale-tick" text-anchor="end">10%</text><line x1="58.00" y1="135.60" x2="408.00" y2="135.60" class="scale-gridline"/><text x="50.00" y="139.60" class="scale-tick" text-anchor="end">20%</text><line x1="58.00" y1="106.40" x2="408.00" y2="106.40" class="scale-gridline"/><text x="50.00" y="110.40" class="scale-tick" text-anchor="end">30%</text><line x1="58.00" y1="77.20" x2="408.00" y2="77.20" class="scale-gridline"/><text x="50.00" y="81.20" class="scale-tick" text-anchor="end">40%</text><line x1="58.00" y1="48.00" x2="408.00" y2="48.00" class="scale-gridline"/><text x="50.00" y="52.00" class="scale-tick" text-anchor="end">50%</text><line x1="71.36" y1="194.00" x2="71.36" y2="198.00" class="scale-axis"/><text x="71.36" y="211.00" class="scale-tick" text-anchor="middle">2k</text><line x1="146.70" y1="194.00" x2="146.70" y2="198.00" class="scale-axis"/><text x="146.70" y="211.00" class="scale-tick" text-anchor="middle">5k</text><line x1="260.68" y1="194.00" x2="260.68" y2="198.00" class="scale-axis"/><text x="260.68" y="211.00" class="scale-tick" text-anchor="middle">20k</text><line x1="336.02" y1="194.00" x2="336.02" y2="198.00" class="scale-axis"/><text x="336.02" y="211.00" class="scale-tick" text-anchor="middle">50k</text><line x1="393.01" y1="194.00" x2="393.01" y2="198.00" class="scale-axis"/><text x="393.01" y="211.00" class="scale-tick" text-anchor="middle">100k</text><path d="M58 48 V194 H408" class="scale-axis" fill="none"/><text x="233.00" y="231.00" class="scale-axis-title" text-anchor="middle">Human Data Scale (hours)</text><line x1="58.00" y1="33.00" x2="76.00" y2="33.00" stroke="#415FD5" stroke-width="2.2"/><rect x="63.40" y="29.40" width="7.2" height="7.2" fill="#415FD5"><title></title></rect><text x="82.00" y="37.00" class="scale-legend">RoboCasa (Atomic)</text><polyline points="71.36,95.68 146.70,87.60 260.68,81.08 336.02,80.12 393.01,74.60" stroke="#415FD5" stroke-width="2.2" stroke-linejoin="round" fill="none"/><rect x="67.76" y="92.08" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 2k: 33.67%</title></rect><text x="71.36" y="86.68" class="scale-value" fill="#415FD5" text-anchor="middle">33.67</text><rect x="143.10" y="84.00" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 5k: 36.44%</title></rect><text x="146.70" y="78.60" class="scale-value" fill="#415FD5" text-anchor="middle">36.44</text><rect x="257.08" y="77.48" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 20k: 38.67%</title></rect><text x="260.68" y="72.08" class="scale-value" fill="#415FD5" text-anchor="middle">38.67</text><rect x="332.42" y="76.52" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 50k: 39.00%</title></rect><text x="336.02" y="71.12" class="scale-value" fill="#415FD5" text-anchor="middle">39.00</text><rect x="389.41" y="71.00" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 100k: 40.89%</title></rect><text x="393.01" y="65.60" class="scale-value" fill="#415FD5" text-anchor="middle">40.89</text><line x1="240.00" y1="33.00" x2="258.00" y2="33.00" stroke="#7154B8" stroke-width="2.2"/><circle cx="249.00" cy="33.00" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title></title></circle><text x="264.00" y="37.00" class="scale-legend">RoboDojo</text><polyline points="71.36,178.09 146.70,166.61 260.68,156.83 336.02,150.35 393.01,145.88" stroke="#7154B8" stroke-width="2.2" stroke-linejoin="round" fill="none"/><circle cx="71.36" cy="178.09" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 2k: 5.45%</title></circle><text x="71.36" y="192.09" class="scale-value" fill="#7154B8" text-anchor="middle">5.45</text><circle cx="146.70" cy="166.61" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 5k: 9.38%</title></circle><text x="146.70" y="180.61" class="scale-value" fill="#7154B8" text-anchor="middle">9.38</text><circle cx="260.68" cy="156.83" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 20k: 12.73%</title></circle><text x="260.68" y="170.83" class="scale-value" fill="#7154B8" text-anchor="middle">12.73</text><circle cx="336.02" cy="150.35" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 50k: 14.95%</title></circle><text x="336.02" y="164.35" class="scale-value" fill="#7154B8" text-anchor="middle">14.95</text><circle cx="393.01" cy="145.88" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 100k: 16.48%</title></circle><text x="393.01" y="159.88" class="scale-value" fill="#7154B8" text-anchor="middle">16.48</text></svg>
+                    </article>
+                  </div>
+                  <div class="scaling-cell d-cell">
+                    <div class="scaling-domain">Closed-loop · Out-of-domain</div>
+                    <article class="scaling-panel" aria-labelledby="scale-d">
+                      <h4 id="scale-d"><span>(d)</span> Execution Generalization</h4>
+                      <svg class="scaling-plot" viewBox="0 0 430 236" role="img" aria-label="Execution generalization" xmlns="http://www.w3.org/2000/svg"><title>Execution generalization</title><desc>LIBERO-Pro: 63.55, 65.85, 66.41, 65.85, 67.55 percent at 2k, 5k, 20k, 50k, 100k target hours. InstructMove: 37.33, 45, 54, 54, 53 percent at 2k, 5k, 20k, 50k, 100k target hours.</desc><text class="scale-axis-title scale-y-title" transform="translate(12 121) rotate(-90)" text-anchor="middle">Success rate (%) ↑</text><line x1="58.00" y1="194.00" x2="408.00" y2="194.00" class="scale-gridline"/><text x="50.00" y="198.00" class="scale-tick" text-anchor="end">30%</text><line x1="58.00" y1="164.80" x2="408.00" y2="164.80" class="scale-gridline"/><text x="50.00" y="168.80" class="scale-tick" text-anchor="end">40%</text><line x1="58.00" y1="135.60" x2="408.00" y2="135.60" class="scale-gridline"/><text x="50.00" y="139.60" class="scale-tick" text-anchor="end">50%</text><line x1="58.00" y1="106.40" x2="408.00" y2="106.40" class="scale-gridline"/><text x="50.00" y="110.40" class="scale-tick" text-anchor="end">60%</text><line x1="58.00" y1="77.20" x2="408.00" y2="77.20" class="scale-gridline"/><text x="50.00" y="81.20" class="scale-tick" text-anchor="end">70%</text><line x1="58.00" y1="48.00" x2="408.00" y2="48.00" class="scale-gridline"/><text x="50.00" y="52.00" class="scale-tick" text-anchor="end">80%</text><line x1="71.36" y1="194.00" x2="71.36" y2="198.00" class="scale-axis"/><text x="71.36" y="211.00" class="scale-tick" text-anchor="middle">2k</text><line x1="146.70" y1="194.00" x2="146.70" y2="198.00" class="scale-axis"/><text x="146.70" y="211.00" class="scale-tick" text-anchor="middle">5k</text><line x1="260.68" y1="194.00" x2="260.68" y2="198.00" class="scale-axis"/><text x="260.68" y="211.00" class="scale-tick" text-anchor="middle">20k</text><line x1="336.02" y1="194.00" x2="336.02" y2="198.00" class="scale-axis"/><text x="336.02" y="211.00" class="scale-tick" text-anchor="middle">50k</text><line x1="393.01" y1="194.00" x2="393.01" y2="198.00" class="scale-axis"/><text x="393.01" y="211.00" class="scale-tick" text-anchor="middle">100k</text><path d="M58 48 V194 H408" class="scale-axis" fill="none"/><text x="233.00" y="231.00" class="scale-axis-title" text-anchor="middle">Human Data Scale (hours)</text><line x1="58.00" y1="33.00" x2="76.00" y2="33.00" stroke="#415FD5" stroke-width="2.2"/><rect x="63.40" y="29.40" width="7.2" height="7.2" fill="#415FD5"><title></title></rect><text x="82.00" y="37.00" class="scale-legend">LIBERO-Pro</text><polyline points="71.36,96.03 146.70,89.32 260.68,87.68 336.02,89.32 393.01,84.35" stroke="#415FD5" stroke-width="2.2" stroke-linejoin="round" fill="none"/><rect x="67.76" y="92.43" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 2k: 63.55%</title></rect><text x="71.36" y="87.03" class="scale-value" fill="#415FD5" text-anchor="middle">63.55</text><rect x="143.10" y="85.72" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 5k: 65.85%</title></rect><text x="146.70" y="80.32" class="scale-value" fill="#415FD5" text-anchor="middle">65.85</text><rect x="257.08" y="84.08" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 20k: 66.41%</title></rect><text x="260.68" y="78.68" class="scale-value" fill="#415FD5" text-anchor="middle">66.41</text><rect x="332.42" y="85.72" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 50k: 65.85%</title></rect><text x="336.02" y="80.32" class="scale-value" fill="#415FD5" text-anchor="middle">65.85</text><rect x="389.41" y="80.75" width="7.2" height="7.2" fill="#415FD5"><title>Checkpoint 100k: 67.55%</title></rect><text x="393.01" y="75.35" class="scale-value" fill="#415FD5" text-anchor="middle">67.55</text><line x1="240.00" y1="33.00" x2="258.00" y2="33.00" stroke="#7154B8" stroke-width="2.2"/><circle cx="249.00" cy="33.00" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title></title></circle><text x="264.00" y="37.00" class="scale-legend">InstructMove</text><polyline points="71.36,172.60 146.70,150.20 260.68,123.92 336.02,123.92 393.01,126.84" stroke="#7154B8" stroke-width="2.2" stroke-linejoin="round" fill="none"/><circle cx="71.36" cy="172.60" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 2k: 37.33%</title></circle><text x="71.36" y="186.60" class="scale-value" fill="#7154B8" text-anchor="middle">37.33</text><circle cx="146.70" cy="150.20" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 5k: 45.00%</title></circle><text x="146.70" y="164.20" class="scale-value" fill="#7154B8" text-anchor="middle">45.00</text><circle cx="260.68" cy="123.92" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 20k: 54.00%</title></circle><text x="260.68" y="137.92" class="scale-value" fill="#7154B8" text-anchor="middle">54.00</text><circle cx="336.02" cy="123.92" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 50k: 54.00%</title></circle><text x="336.02" y="137.92" class="scale-value" fill="#7154B8" text-anchor="middle">54.00</text><circle cx="393.01" cy="126.84" r="4" fill="#7154B8" stroke="#7154B8" stroke-width="1.7"><title>Checkpoint 100k: 53.00%</title></circle><text x="393.01" y="140.84" class="scale-value" fill="#7154B8" text-anchor="middle">53.00</text></svg>
+                    </article>
+                  </div>
+                </div>
+              </figure>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="instructions">
+          <div class="wrap">
+            <div class="heading">
+              <h2>Unified Instruction Following</h2>
+              <p>The same physical scene can lead to different interactions depending on task intent. HWM-0 follows instructions across embodied understanding, world prediction, and robot execution.</p>
+            </div>
+            <section class="if-subsection" id="embodied-understanding" aria-labelledby="eu-title">
+              <h3 class="subhead" id="eu-title">Embodied Understanding</h3>
+              <p class="prediction-intro">Explore what the model sees, where it looks, which subtask it predicts and what it expects to happen next.</p>
+              <div class="comparison-toolbar">
+                <nav class="tabs task-tabs" role="tablist" aria-label="Understanding tasks"></nav>
+                <button class="pill primary" id="eu-group-play" aria-controls="eu-cases">Play all</button>
+              </div>
+              <div id="eu-task-panel" role="tabpanel"><p class="error status" role="status"></p><div class="grid" id="eu-cases" data-sync-group></div></div>
+              <dialog aria-labelledby="e-title" id="eu-evidence"><div class="e-head"><b id="e-title"></b><button class="pill close" id="e-close">Close</button></div><img class="out-img" id="e-img" alt=""><div class="e-foot"><button class="pill minor" id="e-prev" aria-label="Previous evidence image">←</button><span id="e-frame"></span><button class="pill minor" id="e-next" aria-label="Next evidence image">→</button></div></dialog>
+            </section>
+
+            <div class="if-subsection" id="unified-if">
+              <h3 class="subhead">Instruction-Conditioned World Prediction</h3>
+              <p class="prediction-intro"><strong>Same Scene, Different Futures.</strong> Each prediction starts from the same observation with a different task instruction.</p>
+              <div class="comparison-toolbar">
+                <div class="tabs task-tabs" id="tabs" role="tablist" aria-label="World prediction scenes"></div>
+                <button class="pill primary" type="button" data-group-toggle aria-controls="compare" hidden>Play all</button>
+              </div>
+              <div class="ifpanel" id="prediction-panel" role="tabpanel" tabindex="0">
+                <div id="compare" data-sync-group></div>
+                <p class="caption" id="prediction-note"></p>
+              </div>
+            </div>
+
+            <section class="if-subsection" id="world-prediction-if" aria-labelledby="classification-title">
+              <h3 class="subhead" id="classification-title">Comparing Prediction and Execution</h3>
+              <p class="prediction-intro"><strong>From Prediction to Execution.</strong> Each column pairs a predicted video with the corresponding robot execution in simulation.</p>
+              <div id="task-predictions">
+                <div class="comparison-toolbar">
+                  <div class="tabs task-tabs" id="task-tabs" role="tablist" aria-label="Simulation tasks"></div>
+                  <button class="pill primary" type="button" data-group-toggle aria-controls="task-gallery" hidden>Play all</button>
+                </div>
+                <div class="ifpanel prediction-panel" id="task-panel" role="tabpanel" tabindex="0">
+                  <div id="task-gallery" data-sync-group></div>
+                </div>
+              </div>
+            </section>
+            <section class="if-subsection" id="action-execution-if" aria-labelledby="action-execution-title">
+              <h3 class="subhead" id="action-execution-title">Instruction-Conditioned Robot Execution</h3>
+              <p class="prediction-intro"><strong>Same Scene, Different Actions.</strong> The instructions vary object attributes, spatial relations, quantities, or task goals.</p>
+              <div class="comparison-toolbar">
+                <div class="tabs task-tabs" id="action-tabs" role="tablist" aria-label="RoboLab action comparisons"></div>
+                <button class="pill primary" type="button" data-group-toggle aria-controls="action-gallery" hidden>Play all</button>
+              </div>
+              <div class="ifpanel prediction-panel" id="action-panel" role="tabpanel" tabindex="0">
+                <div id="action-gallery" data-sync-group></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="real" aria-labelledby="real-title">
+          <div class="wrap">
+            <div class="heading">
+              <h2 id="real-title">Real-World Robot Evaluation</h2>
+              <p>We evaluate HWM-0 on physical robots across dexterous manipulation, agent-guided execution, and generalist manipulation, covering diverse tasks and control interfaces.</p>
+            </div>
+
+            <div class="dex-section" id="dexterity">
+              <h3 class="subhead">Dexterous Physical Interactions</h3>
+              <p class="real-intro">HWM-0 performs dexterous tasks involving precise contact, sustained physical interaction, deformable objects, and bimanual coordination.</p>
+              <div class="demos dex-showcase" id="dex"></div>
+              <details class="dex-chart-block" id="dex-results" hidden>
+                <summary>
+                  <span class="dex-summary-main">
+                    <h4 class="dex-chart-title">Evaluation across Task Variations</h4>
+                    <span class="dex-summary-meta" id="dex-summary-meta">We evaluate dexterous manipulation across different objects and task conditions in 60 real-robot trials, achieving an overall progress score of 84.5% and a success rate of 65.0%.</span>
+                  </span>
+                  <span class="dex-summary-cue"><span class="cue-closed">View breakdown ↓</span><span class="cue-open">Hide breakdown ↑</span></span>
+                </summary>
+                <div class="dex-chart-head">
+                  <p class="dex-chart-sub" id="dex-chart-sub"></p>
+                  <div class="metric-switch" id="dex-metrics" role="group" aria-label="Dexterous metric display">
+                    <button class="metric-btn active" type="button" data-dex-metric="both" aria-pressed="true">PS + SR</button>
+                    <button class="metric-btn" type="button" data-dex-metric="ps" aria-pressed="false">Progress (PS)</button>
+                    <button class="metric-btn" type="button" data-dex-metric="sr" aria-pressed="false">Success (SR)</button>
+                  </div>
+                </div>
+                <div class="dex-chart-host" id="dex-chart"></div>
+              </details>
+            </div>
+
+            <div class="agent-section" id="agent-execution">
+              <h3 class="subhead">Agent-Guided Physical Execution</h3>
+              <p class="real-intro">HWM-0 serves as a physical execution foundation for external reasoning agents, translating language-based subtask instructions into robot actions.</p>
+              <div class="agent-pipeline" aria-label="Agent-to-robot execution interface">
+                <div class="pipeline-step"><strong>External Agent</strong></div>
+                <i class="pipeline-arrow" aria-hidden="true">→</i>
+                <div class="pipeline-step"><strong>Subtask Instruction</strong></div>
+                <i class="pipeline-arrow" aria-hidden="true">→</i>
+                <div class="pipeline-step accent"><strong>HWM-0</strong></div>
+                <i class="pipeline-arrow" aria-hidden="true">→</i>
+                <div class="pipeline-step"><strong>Robot Execution</strong></div>
+              </div>
+              <div class="demos agent-showcase" id="agent" role="group" aria-label="Agent-guided tasks"></div>
+            </div>
+
+            <div class="droid-real-block" id="droid-real">
+              <div class="droid-intro">
+                <h3 class="subhead">Generalist Real-World Manipulation</h3>
+                <p class="real-intro">We evaluate generalist manipulation on physical robots across eight tasks involving object selection, spatial grounding, articulated objects, and compositional instructions.</p>
+                <p class="real-intro">HWM-0 achieves the highest mean progress score of 75.75% and a competitive success rate of 35.00% among the compared models.</p>
+              </div>
+              <div id="droid-results">
+                <div class="droid-controls">
+                  <div class="tabs droid-tabs" role="tablist" aria-label="DROID task views" hidden>
+                    <button class="tab" id="droid-overall" type="button" role="tab" aria-controls="droid-panel" data-droid-view="overall">Overall</button>
+                    <button class="tab" id="droid-atomic" type="button" role="tab" aria-controls="droid-panel" data-droid-view="atomic">Atomic tasks</button>
+                    <button class="tab" id="droid-compositional" type="button" role="tab" aria-label="Compositional tasks and basic reference" aria-controls="droid-panel" data-droid-view="compositional">Compositional</button>
+                    <button class="tab" id="droid-all" type="button" role="tab" aria-controls="droid-panel" data-droid-view="all">All 8 tasks</button>
+                  </div>
+                  <div class="metric-switch" id="droid-metrics" role="group" aria-label="DROID metric display" hidden>
+                    <button class="metric-btn active" type="button" data-metric="both" aria-pressed="true" title="Progress Score bars with Success Rate horizontal markers">PS + SR</button>
+                    <button class="metric-btn" type="button" data-metric="ps" aria-pressed="false">Progress (PS)</button>
+                    <button class="metric-btn" type="button" data-metric="sr" aria-pressed="false">Success (SR)</button>
+                  </div>
+                </div>
+                <div id="droid-panel" role="tabpanel" tabindex="0" hidden>
+                  <div class="droid-legend-row" id="droid-legend" role="group" aria-label="Highlight DROID policy"></div>
+                  <figure id="droid-experiment-figure" class="droid-interactive-figure">
+                    <div class="droid-focus-strip" id="droid-focus" aria-live="polite" hidden></div>
+                    <div class="droid-chart-host" id="droid-chart"></div>
+                    <div class="droid-task-picker" id="droid-picker" role="group" aria-label="Select a DROID task to highlight" hidden></div>
+                    <figcaption class="caption" id="droid-chart-caption"></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="citation" aria-labelledby="citation-title">
+          <div class="wrap">
+            <div class="heading">
+              <h2 id="citation-title">Citation</h2>
+              <p>If you find HWM-0 useful in your research, please cite our technical report.</p>
+            </div>
+            <div class="citation-card">
+              <div class="citation-toolbar">
+                <button class="pill copy-button" id="copy-bibtex" type="button">Copy BibTeX</button>
+              </div>
+              <pre class="citation-pre"><code id="bibtex-code">@article{hwm0_2026,
+  title   = {HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling},
+  author  = {Horizon Robotics World Model Team},
+  year    = {2026}
+}</code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
+
+  <dialog id="overview-dialog" aria-labelledby="overview-dialog-title">
+    <div class="overview-toolbar">
+      <h2 id="overview-dialog-title">HWM-0 overview video</h2>
+      <form method="dialog"><button class="overview-close" type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div class="overview-player"></div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="wordmark">HWM</div>
+      <h3 class="footer-tagline">From Physical Experience to Robot Intelligence.</h3>
+      <p>Horizon Robotics World Model Team</p>
+      <div class="footlinks">
+        <a href="#citation">BibTeX</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="chart-tip" id="chart-tip" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/content.js?v=afec8721e9"></script>
+  <script src="assets/vendor/plyr-3.8.5/plyr.min.js"></script>
+  <script src="assets/js/site.js?v=f357d78e62"></script>
+  <script src="assets/js/embodied-understanding.js?v=52978e5f35"></script>
 </body>
 </html>
