@@ -161,7 +161,7 @@ const content = {
       ]
     }
   ],
-  "reportUrl": "./assets/hwm-0-technical-report.pdf",
+  "reportUrl": "./assets/hwm-0-technical-report-preview.pdf",
   "videoQuality": {
     "default": "720p",
     "options": [
