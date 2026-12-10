@@ -1,6 +1,28 @@
 // Each player offers only the encodes registered for that clip.
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+const compactScreen = window.matchMedia('(max-width: 780px), (orientation: landscape) and (pointer: coarse) and (max-height: 520px)');
+const STATIC_CHARTS = /[?&]static\b/.test(window.location.search);
+
+// preload="none" does not defer a poster. Attach media only as its visible panel approaches.
+const nearbyMedia = new WeakMap();
+const mediaObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    const load = nearbyMedia.get(target);
+    mediaObserver.unobserve(target);
+    nearbyMedia.delete(target);
+    load?.();
+  }
+}, {rootMargin: '240px 0px'}) : null;
+
+function whenMediaNear(element, load) {
+  if (!element) return;
+  if (!mediaObserver || STATIC_CHARTS) { load(); return; }
+  nearbyMedia.set(element, load);
+  mediaObserver.observe(element);
+}
+
 // One visible demonstration at a time. A comparison or gallery is one playback unit.
 // Existing players retain their loading, synchronization and manual controls.
 const viewportPlayback = (() => {
@@ -142,7 +164,7 @@ function mediaFor(src, alt, fallback = '', mode = 'normal', poster = null, sourc
   const url = escapeHTML(chosen);
   const label = escapeHTML(alt);
   if (/\.(mp4|webm)(?:\?.*)?$/i.test(chosen)) {
-    const posterAttr = poster ? ` poster="${escapeHTML(poster)}"` : '';
+    const posterAttr = poster ? ` data-cover="${escapeHTML(poster)}"` : '';
     if (mode === 'compare' || mode === 'task') {
       return `<video class="registered-media compare-video" aria-label="${label}" muted playsinline preload="none"${posterAttr} src="${url}"></video>`;
     }
@@ -305,14 +327,17 @@ function enhanceVideoPlayer(video) {
 }
 
 // Architecture figure sync from content.js
-const archImg = document.getElementById('model-architecture-img');
+const paperFigure = document.getElementById('arch-paper-view');
 const archCaption = document.getElementById('model-architecture-caption');
-if (archImg && content.architecture?.image) {
-  archImg.src = content.architecture.image;
-  archImg.closest('a').href = content.architecture.image;
-  if (content.architecture.alt) archImg.alt = content.architecture.alt;
-  if (content.architecture.width) archImg.width = content.architecture.width;
-  if (content.architecture.height) archImg.height = content.architecture.height;
+if (paperFigure && content.architecture?.image) {
+  const {image, alt, width, height} = content.architecture;
+  const img = new Image(width, height);
+  img.id = 'model-architecture-img';
+  img.className = 'registered-media';
+  img.alt = alt;
+  paperFigure.append(img);
+  paperFigure.href = image;
+  whenMediaNear(paperFigure, () => { img.src = image; });
 }
 if (archCaption && content.architecture?.caption) {
   const lead = 'HWM-0 architecture.';
@@ -356,15 +381,6 @@ function wireGrounding(video, box) {
   }
   syncPosition();
 }
-
-// Load the first annotated frame as the comparison approaches the viewport.
-const firstFrames = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-  for (const {target, isIntersecting} of entries) {
-    if (!isIntersecting) continue;
-    target.querySelectorAll('video:not([poster])').forEach(v => { if (v.preload === 'none') v.preload = 'auto'; });
-    firstFrames.unobserve(target);
-  }
-}, {rootMargin: '200px'}) : null;
 
 function wireComparison(container) {
   const videos = [...container.querySelectorAll('video')];
@@ -424,10 +440,7 @@ function wireComparison(container) {
   const controls = {container, pause, start};
   for (const v of videos) {
     const box = v.parentElement.querySelector('.grounding-overlay');
-    if (box) {
-      wireGrounding(v, box);
-      if (!firstFrames) v.preload = 'auto';
-    }
+    if (box) wireGrounding(v, box);
     const clipButton = v.parentElement.querySelector('.clip-toggle');
     const syncButton = () => {
       const action = v.paused ? 'Play' : 'Pause';
@@ -470,7 +483,12 @@ function wireComparison(container) {
   // The toolbar stays in place when a tab replaces its videos.
   toggle.onclick = () => phase === 'paused' ? start() : pause();
   toggle.hidden = false;
-  firstFrames?.observe(container);
+  whenMediaNear(container, () => {
+    for (const video of videos) {
+      if (video.dataset.cover) video.poster = video.dataset.cover;
+      else if (video.preload === 'none') video.preload = 'auto'; // Reveal the annotated first frame.
+    }
+  });
   viewportPlayback.register(container, videos, start, pause, [toggle]);
   return controls;
 }
@@ -678,7 +696,6 @@ showActionCase(Math.max(0, getActionFromHash()));
 // ---------------------------------------------------------------------------
 // Interactive SVG Chart Engine (GR00T-2-inspired, zero dependencies)
 // ---------------------------------------------------------------------------
-const STATIC_CHARTS = /[?&]static\b/.test(window.location.search);
 if (STATIC_CHARTS) {
   document.documentElement.classList.add('static');
   document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
@@ -856,7 +873,6 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
   if (!episodes.length || !toolbar || !host || !paperView) return;
 
   const narrowMQ = window.matchMedia('(max-width: 780px)');
-  const compactScreen = window.matchMedia(`${narrowMQ.media}, (orientation: landscape) and (pointer: coarse) and (max-height: 520px)`);
   const isStillMode = () => STATIC_CHARTS || prefersReducedMotion.matches;
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -902,10 +918,10 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
   }
 
   const predVideosHtml = episodes.map((ep, k) =>
-    `<video muted playsinline preload="none" disablepictureinpicture data-arch-video="1" data-k="${k}" data-af-src="${escapeHTML(ep.predictionVideo)}" poster="${escapeHTML(ep.currentPoster || ep.scenePoster)}" aria-hidden="true"></video>`
+    `<video muted playsinline preload="none" disablepictureinpicture data-arch-video="1" data-k="${k}" data-af-src="${escapeHTML(ep.predictionVideo)}" aria-hidden="true"></video>`
   ).join('');
   const execVideosHtml = episodes.map((ep, k) =>
-    `<video muted playsinline preload="none" disablepictureinpicture data-arch-video="1" data-k="${k}" data-af-src="${escapeHTML(ep.rolloutVideo)}" poster="${escapeHTML(ep.currentPoster || ep.scenePoster)}" aria-hidden="true"></video>`
+    `<video muted playsinline preload="none" disablepictureinpicture data-arch-video="1" data-k="${k}" data-af-src="${escapeHTML(ep.rolloutVideo)}" aria-hidden="true"></video>`
   ).join('');
 
   const tokSpan = (cls, n, extra = '') =>
@@ -956,7 +972,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
                 <div class="f2-thumb-col">
                   <span class="f2-mini-lbl">Image</span>
                   <div class="f2-obs-frame">
-                    <img class="f2-img-vlm" alt="Observed camera view" decoding="async" src="${escapeHTML(ep0.currentPoster || ep0.scenePoster)}"/>
+                    <img class="f2-img-vlm" alt="Observed camera view" decoding="async"/>
                     <svg class="f2-ground-svg" viewBox="0 0 ${gw0} ${gh0}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                       <rect class="f2-ground-rect" x="${gx0}" y="${gy0}" width="${Math.max(4, gx1 - gx0)}" height="${Math.max(4, gy1 - gy0)}"></rect>
                     </svg>
@@ -978,10 +994,10 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
                   <span class="f2-mini-lbl muted">History</span>
                   <div class="f2-hist-cascade">
                     <div class="f2-mini-screen hist-back">
-                      <img class="f2-img-hist-prev" alt="" decoding="async" src="${escapeHTML(ep0.historyPrevPoster || ep0.scenePoster)}"/>
+                      <img class="f2-img-hist-prev" alt="" decoding="async"/>
                     </div>
                     <div class="f2-mini-screen hist">
-                      <img class="f2-img-hist" alt="" decoding="async" src="${escapeHTML(ep0.historyPoster || ep0.scenePoster)}"/>
+                      <img class="f2-img-hist" alt="" decoding="async"/>
                       <span class="f2-frame-chip past">Past</span>
                     </div>
                   </div>
@@ -989,7 +1005,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
                 <div class="f2-vid-slot">
                   <span class="f2-mini-lbl">Current</span>
                   <div class="f2-mini-screen cur">
-                    <img class="f2-img-cur" alt="" decoding="async" src="${escapeHTML(ep0.currentPoster || ep0.scenePoster)}"/>
+                    <img class="f2-img-cur" alt="" decoding="async"/>
                     <span class="f2-frame-chip now">Now</span>
                   </div>
                 </div>
@@ -1139,16 +1155,16 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
               <div class="f2-out-vid-body">
                 <div class="f2-ctx-mini">
                   <div class="f2-ctx-thumb is-hist">
-                    <img class="f2-ctx-hist" alt="" decoding="async" src="${escapeHTML(ep0.historyPoster || ep0.scenePoster)}"/>
+                    <img class="f2-ctx-hist" alt="" decoding="async"/>
                     <span>History</span>
                   </div>
                   <div class="f2-ctx-thumb is-cur">
-                    <img class="f2-ctx-cur" alt="" decoding="async" src="${escapeHTML(ep0.currentPoster || ep0.scenePoster)}"/>
+                    <img class="f2-ctx-cur" alt="" decoding="async"/>
                     <span>Current</span>
                   </div>
                 </div>
                 <div class="f2-pred-screen">
-                  <img class="f2-img-pred" alt="" decoding="async" src="${escapeHTML(ep0.currentPoster || ep0.scenePoster)}"/>
+                  <img class="f2-img-pred" alt="" decoding="async"/>
                   ${predVideosHtml}
                   <canvas class="f2-pred-noise" width="128" height="72"></canvas>
                   <span class="f2-vid-badge">Noise</span>
@@ -1162,7 +1178,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
               <div class="f2-out-act-body">
                 <div class="f2-chart"><svg aria-hidden="true"></svg></div>
                 <div class="f2-exec-screen">
-                  <img class="f2-img-exec" alt="" decoding="async" src="${escapeHTML(ep0.currentPoster || ep0.scenePoster)}"/>
+                  <img class="f2-img-exec" alt="" decoding="async"/>
                   ${execVideosHtml}
                   <span class="f2-exec-tag">Rollout</span>
                 </div>
@@ -1989,7 +2005,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
   let rafId = 0;
   let running = false;
   let inViewport = false;
-  let mediaLoaded = false;
+  let dynamicMediaNear = false;
   let curK = -1;
   let curCycle = -1;
   let curPh = '';
@@ -2039,7 +2055,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
     }
   };
 
-  function syncEpisodeUI(k) {
+  function loadEpisodeImages(k) {
     const ep = episodes[k];
     const curSrc = ep.currentPoster || ep.scenePoster;
     const histSrc = ep.historyPoster || ep.scenePoster;
@@ -2052,6 +2068,13 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
     ctxCurImg.src = curSrc;
     predImg.src = curSrc;
     execImg.src = curSrc;
+    predVids[k].poster = curSrc;
+    execVids[k].poster = curSrc;
+  }
+
+  function syncEpisodeUI(k) {
+    const ep = episodes[k];
+    if (dynamicMediaNear) loadEpisodeImages(k);
 
     instrTextEl.textContent = ep.instruction;
     vqaQEl.textContent = ep.subtaskPrompt || 'Q: What is the current subtask?';
@@ -2074,6 +2097,7 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
   function enterEpisodeCycle(k) {
     curK = k;
     syncEpisodeUI(k);
+    if (running) loadVideos(k);
     const startSec = episodes[k].startSec || 0;
     predVids.forEach((v, i) => {
       v.pause();
@@ -2281,10 +2305,8 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
     updateMmBridge('pred', 0);
   }
 
-  function loadVideos() {
-    if (mediaLoaded) return;
-    mediaLoaded = true;
-    predVids.concat(execVids).forEach(v => {
+  function loadVideos(k = pinnedEp ?? Math.max(0, curK)) {
+    [predVids[k], execVids[k]].forEach(v => {
       if (v.dataset.afSrc) {
         v.preload = 'metadata';
         v.src = v.dataset.afSrc;
@@ -2460,11 +2482,13 @@ window.addEventListener('scroll', hideChartTip, {passive: true});
     document.fonts.ready.then(() => { if (viewMode !== 'paper') layout(); });
   }
 
-  if (!STATIC_CHARTS && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      if (viewMode === 'dynamic' && entries.some(e => e.isIntersecting)) loadVideos();
-    }, {rootMargin: '600px 0px'}).observe(host);
+  whenMediaNear(host, () => {
+    dynamicMediaNear = true;
+    loadEpisodeImages(Math.max(0, curK));
+    if (!isStillMode()) loadVideos();
+  });
 
+  if (!STATIC_CHARTS && 'IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
       entries.forEach(e => {
         inViewport = e.isIntersecting && (e.intersectionRatio >= 0.35 || e.intersectionRect.height >= window.innerHeight * 0.35);
@@ -4096,10 +4120,12 @@ if (content.scaling?.checkpoints?.length) {
   const panelB = document.querySelector('.b-cell .scaling-panel');
   const panelC = document.querySelector('.c-cell .scaling-panel');
   const panelD = document.querySelector('.d-cell .scaling-panel');
-  if (panelA) mountOpenLoopPanel(panelA, sc.egoAction);
-  if (panelB) mountClosedLoopPanel(panelB, sc.inDomainClosed, () => spotlightPanelB, v => { spotlightPanelB = v; });
-  if (panelC) mountOpenLoopPanel(panelC, sc.outDomainOpen);
-  if (panelD) mountClosedLoopPanel(panelD, sc.outDomainClosed, () => spotlightPanelD, v => { spotlightPanelD = v; });
+  whenMediaNear(document.getElementById('scaling-matrix-figure'), () => {
+    if (panelA) mountOpenLoopPanel(panelA, sc.egoAction);
+    if (panelB) mountClosedLoopPanel(panelB, sc.inDomainClosed, () => spotlightPanelB, v => { spotlightPanelB = v; });
+    if (panelC) mountOpenLoopPanel(panelC, sc.outDomainOpen);
+    if (panelD) mountClosedLoopPanel(panelD, sc.outDomainClosed, () => spotlightPanelD, v => { spotlightPanelD = v; });
+  });
 
 
 }
@@ -4114,7 +4140,9 @@ openingVideo.poster = content.opening.poster;
 if (openingVideo.canPlayType('video/mp4')) {
   const stage = openingVideo.closest('.hero-stage');
   let visible = false;
-  let wantsMotion = !prefersReducedMotion.matches && !navigator.connection?.saveData;
+  const autoMotionAllowed = () => !prefersReducedMotion.matches && !navigator.connection?.saveData;
+  let autoMotion = autoMotionAllowed();
+  let wantsMotion = autoMotion;
   let failed = false;
 
   function updateLabel() {
@@ -4130,7 +4158,10 @@ if (openingVideo.canPlayType('video/mp4')) {
       return;
     }
     if ([...document.querySelectorAll('video')].some(v => v !== openingVideo && !v.paused)) return;
-    if (!openingVideo.hasAttribute('src')) openingVideo.src = content.opening.video;
+    if (!openingVideo.hasAttribute('src')) {
+      openingVideo.src = compactScreen.matches || navigator.connection?.saveData
+        ? content.opening.mobileVideo : content.opening.video;
+    }
     openingVideo.play().catch(updateLabel);
   }
 
@@ -4149,10 +4180,14 @@ if (openingVideo.canPlayType('video/mp4')) {
     updateMotion();
   });
   document.addEventListener('visibilitychange', updateMotion);
-  prefersReducedMotion.addEventListener('change', () => {
-    wantsMotion = !prefersReducedMotion.matches && !navigator.connection?.saveData;
+  function syncMotionPreference() {
+    const allowed = autoMotionAllowed();
+    if (allowed === autoMotion) return; // A bandwidth change must not undo a manual pause.
+    wantsMotion = autoMotion = allowed;
     updateMotion();
-  });
+  }
+  prefersReducedMotion.addEventListener('change', syncMotionPreference);
+  navigator.connection?.addEventListener('change', syncMotionPreference);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -4182,6 +4217,7 @@ if (content.release.video) {
         const {video, label, poster, sources} = content.release;
         mountMedia(video, slot, label, poster, 'deferred', sources);
         movie = slot.querySelector('video');
+        movie.poster = poster;
         if (window.Plyr) enhanceVideoPlayer(movie);
       }
       movie.play().catch(() => {});
@@ -4238,7 +4274,13 @@ if (experienceTabList) {
   });
 }
 
-if (window.Plyr) document.querySelectorAll('video.registered-media:not(.compare-video):not([data-arch-video])').forEach(enhanceVideoPlayer);
+document.querySelectorAll('video.registered-media:not(.compare-video)').forEach(video => {
+  if (window.Plyr) enhanceVideoPlayer(video);
+  if (video.dataset.cover) whenMediaNear(video, () => {
+    if (video.plyr) video.plyr.poster = video.dataset.cover;
+    else video.poster = video.dataset.cover;
+  });
+});
 
 const demoPlayers = new Map();
 document.querySelectorAll('.research-sections video.registered-media:not(.compare-video):not([data-arch-video])').forEach(video => {

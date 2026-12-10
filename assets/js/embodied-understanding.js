@@ -255,7 +255,7 @@
     video.muted = true;
     video.playsInline = true;
     video.preload = 'none';
-    video.poster = clip.poster;
+    whenMediaNear(video, () => { video.poster = clip.poster; });
     video.setAttribute('aria-label', title);
     const result = element('div', 'result');
     const output = element('output', id === 'bread' ? 'count' : '');

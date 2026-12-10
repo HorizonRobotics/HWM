@@ -182,7 +182,8 @@ const content = {
     ]
   },
   "opening": {
-    "video": "assets/media/release/s01-opening-release-hold-1080p.mp4",
+    "video": "assets/media/release/s01-opening-web-1080p.mp4",
+    "mobileVideo": "assets/media/release/s01-opening-web-720p.mp4",
     "poster": "assets/media/release/s01-opening-release-hold.jpg"
   },
   "release": {
