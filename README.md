@@ -3,7 +3,7 @@
   <p><strong>Scaling Robot Learning through Unified World Modeling</strong></p>
   <p>Horizon Robotics World Model Team</p>
   <p>
-    <a href="assets/hwm-0-technical-report.pdf"><img src="https://img.shields.io/badge/Technical%20Report-Preview-415FD5" alt="Technical Report (Preview)"></a>
+    <a href="assets/hwm-0-technical-report-preview.pdf"><img src="https://img.shields.io/badge/Technical%20Report-PDF-415FD5" alt="Technical Report (PDF)"></a>
     <a href="https://horizonrobotics.github.io/HWM/"><img src="https://img.shields.io/badge/Project_Page-green" alt="Project Page"></a>
     <a href="https://huggingface.co/collections/HorizonRobotics/hwm"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-blue" alt="Hugging Face Models"></a>
     <img src="https://img.shields.io/badge/API-Coming%20Soon-lightgrey" alt="API: Coming Soon">
