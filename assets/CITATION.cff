@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use HWM-0 in your research, please cite the technical report."
+title: "HWM-0"
+authors:
+  - name: "Horizon Robotics World Model Team"
+repository-code: "https://github.com/HorizonRobotics/HWM"
+preferred-citation:
+  type: report
+  title: "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling"
+  authors:
+    - name: "Horizon Robotics World Model Team"
+  year: 2026
