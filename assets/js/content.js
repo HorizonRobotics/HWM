@@ -187,10 +187,10 @@ const content = {
     "poster": "assets/media/release/s01-opening-release-hold.jpg"
   },
   "release": {
-    "video": "assets/media/release/hwm0-overview-bgm-720p.mp4",
+    "video": "assets/media/release/hwm0-overview-bgm-720p.mp4?v=f7124505c0",
     "sources": {
       "1080p": "assets/media/release/hwm0-overview-bgm-1080p.mp4",
-      "720p": "assets/media/release/hwm0-overview-bgm-720p.mp4",
+      "720p": "assets/media/release/hwm0-overview-bgm-720p.mp4?v=f7124505c0",
       "480p": "assets/media/release/hwm0-overview-bgm-480p.mp4"
     },
     "poster": "assets/media/release/hwm0-release-v2.jpg",

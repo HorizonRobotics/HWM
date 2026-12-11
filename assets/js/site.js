@@ -156,9 +156,9 @@ function escapeHTML(value) {
   }[c]));
 }
 
-function mediaFor(src, alt, fallback = '', mode = 'normal', poster = null, sources = null) {
+function mediaFor(src, alt, fallback = '', mode = 'normal', poster = null, sources = null, initialQuality = content.videoQuality?.default) {
   const qualities = content.videoQuality?.options.filter(({id}) => sources?.[id]) || [];
-  const initial = qualities.find(({id}) => id === content.videoQuality.default) || qualities[0];
+  const initial = qualities.find(({id}) => id === initialQuality) || qualities[0];
   const chosen = initial ? sources[initial.id] : src;
   if (!chosen) return fallback;
   const url = escapeHTML(chosen);
@@ -176,9 +176,9 @@ function mediaFor(src, alt, fallback = '', mode = 'normal', poster = null, sourc
   return `<img class="registered-media" src="${url}" alt="${label}" loading="lazy">`;
 }
 
-function mountMedia(src, element, alt, poster = null, mode = 'normal', sources = null) {
+function mountMedia(src, element, alt, poster = null, mode = 'normal', sources = null, initialQuality) {
   if (!src || !element) return false;
-  element.innerHTML = mediaFor(src, alt, '', mode, poster, sources);
+  element.innerHTML = mediaFor(src, alt, '', mode, poster, sources, initialQuality);
   element.hidden = false;
   element.classList.add('has-media');
   return true;
@@ -4200,7 +4200,18 @@ if (openingVideo.canPlayType('video/mp4')) {
 }
 
 if (content.release.video) {
-  overviewLink.href = content.release.video;
+  // Choose only the opening quality of the full film. The viewer controls later switches.
+  const connection = navigator.connection;
+  function overviewQuality() {
+    const slow = connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType) ||
+      (connection?.downlink > 0 && connection.downlink <= 2.5);
+    return slow && content.release.sources?.['480p'] ? '480p' : content.videoQuality.default;
+  }
+  function updateOverviewLink() {
+    overviewLink.href = content.release.sources?.[overviewQuality()] || content.release.video;
+  }
+  updateOverviewLink();
+  connection?.addEventListener('change', updateOverviewLink);
   overviewLink.hidden = false;
   if (typeof overviewDialog.showModal === 'function') {
     overviewLink.setAttribute('aria-haspopup', 'dialog');
@@ -4215,7 +4226,7 @@ if (content.release.video) {
       if (!movie) {
         const slot = overviewDialog.querySelector('.overview-player');
         const {video, label, poster, sources} = content.release;
-        mountMedia(video, slot, label, poster, 'deferred', sources);
+        mountMedia(video, slot, label, poster, 'deferred', sources, overviewQuality());
         movie = slot.querySelector('video');
         movie.poster = poster;
         if (window.Plyr) enhanceVideoPlayer(movie);
