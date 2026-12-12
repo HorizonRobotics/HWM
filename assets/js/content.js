@@ -815,21 +815,21 @@ const content = {
   },
   "featureFilms": {
     "ego-data-film": {
-      "video": "assets/media/data/human/ego-vqa.mp4",
-      "poster": "assets/media/data/human/ego-vqa.jpg",
-      "label": "Egocentric shirt hanging with hand-motion annotations and visual questions",
+      "video": "assets/media/data/human/ego-vqa.mp4?v=3bbe8fea01",
+      "poster": "assets/media/data/human/ego-vqa.jpg?v=872adad045",
+      "label": "Hand tracking and visual questions in a first-person shirt-hanging demonstration, followed by a montage of human activities",
       "sources": {
-        "720p": "assets/media/data/human/ego-vqa.mp4",
-        "480p": "assets/media/data/human/ego-vqa-480p.mp4"
+        "720p": "assets/media/data/human/ego-vqa.mp4?v=3bbe8fea01",
+        "480p": "assets/media/data/human/ego-vqa-480p.mp4?v=be020074e4"
       }
     },
     "unified-model-film": {
-      "video": "assets/media/overview/unified-model.mp4",
-      "poster": "assets/media/overview/unified-model.jpg",
-      "label": "Cross-embodiment data and the three HWM-0 capabilities",
+      "video": "assets/media/overview/unified-model.mp4?v=35e48fb268",
+      "poster": "assets/media/overview/unified-model.jpg?v=ad1fe4cfa4",
+      "label": "Human, simulated, and real-robot clothing tasks shown as embodied understanding, world prediction, and action generation",
       "sources": {
-        "720p": "assets/media/overview/unified-model.mp4",
-        "480p": "assets/media/overview/unified-model-480p.mp4"
+        "720p": "assets/media/overview/unified-model.mp4?v=35e48fb268",
+        "480p": "assets/media/overview/unified-model-480p.mp4?v=8858b26b14"
       }
     }
   },

@@ -21,7 +21,7 @@
   <title>HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23415FD5'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E"/>
   <link rel="stylesheet" href="assets/vendor/plyr-3.8.5/plyr.css"/>
-  <link rel="stylesheet" href="assets/css/site.css?v=ae3ade2e21"/>
+  <link rel="stylesheet" href="assets/css/site.css?v=673d7e526d"/>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -50,7 +50,7 @@
             <a class="pill" href="https://github.com/HorizonRobotics/HWM">GitHub <span aria-hidden="true">↗</span></a>
             <a class="pill" href="https://huggingface.co/collections/HorizonRobotics/hwm">Models <span aria-hidden="true">↗</span></a>
             <span class="report-pending" role="link" aria-disabled="true">API <span class="resource-status">Coming soon</span></span>
-            <a class="pill" id="overview-link" href="assets/media/release/hwm0-overview-bgm-720p.mp4?v=3d58024a2b" aria-label="Watch the HWM-0 overview video"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5z"/></svg> Video</a>
+            <a class="pill" id="overview-link" href="#overview-film" aria-label="Watch the HWM-0 overview video"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5z"/></svg> Video</a>
           </nav>
         </div>
         <div class="hero-shot">
@@ -67,8 +67,8 @@
           <summary>On this page <span class="current-section" aria-hidden="true"></span></summary>
           <nav aria-label="On this page">
             <a href="#introduction">Introduction</a>
-            <a href="#model">HWM-0 Model</a>
             <a href="#world">Unified Learning from Diverse Experience</a>
+            <a href="#model">HWM-0 Model</a>
             <a href="#performance">Robot Capabilities and Scaling</a>
             <a href="#benchmarks" class="subsection-link">Generalist Robot Capabilities</a>
             <a href="#scaling" class="subsection-link">Scaling with Human Experience</a>
@@ -117,9 +117,84 @@
                 </a>
               </li>
             </ul>
+            <figure class="feature-film" id="overview-film" tabindex="-1">
+              <div>
+                <video id="overview-video" controls playsinline preload="none" aria-label="HWM-0 overview film"
+                  src="assets/media/release/hwm0-overview-bgm-720p.mp4?v=3d58024a2b"
+                  poster="assets/media/release/hwm0-release-v2.jpg?v=6888790a92"></video>
+              </div>
+            </figure>
             <noscript>
               <p class="noscript-note">Enable JavaScript to view interactive video comparisons, benchmark charts, and real-world robot demonstrations.</p>
             </noscript>
+          </div>
+        </section>
+
+        <section class="section" id="world" aria-labelledby="world-title">
+          <div class="wrap">
+            <div class="heading">
+              <h2 id="world-title"><span class="heading-phrase">Unified Learning</span> <span class="heading-phrase">from Diverse Experience</span></h2>
+              <p>HWM-0 learns how the world changes from video, and how to act from the motion and control signals available across human, robot, and simulated experience.</p>
+            </div>
+
+            <div class="experience-tabs" role="tablist" aria-label="Explore unified learning" hidden>
+              <button id="data-view-tab" role="tab" type="button" aria-controls="training-data-title">Diverse Sources of Experience</button>
+              <button id="stages-view-tab" role="tab" type="button" aria-controls="training-stages-title">Unified World Modeling</button>
+            </div>
+
+            <section id="training-data-title" class="experience-view" aria-label="Diverse Sources of Experience">
+              <h3 class="subhead">Diverse Sources of Experience</h3>
+              <div class="experience-spread">
+                <figure class="feature-film" hidden>
+                  <div id="ego-data-film"></div>
+                  <figcaption>A shirt-hanging demonstration with hand tracks and visual questions opens onto a wider collection of first-person activities.</figcaption>
+                </figure>
+                <dl class="source-key">
+                  <div>
+                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5.5a1.5 1.5 0 0 1 3 0V12 8.5a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-12.5 4l-3.5-4.8a1.5 1.5 0 0 1 2.2-2L7.5 14"/></svg>Human Videos</dt>
+                    <dd>Most of the recorded hours; estimated hand motion where available.</dd>
+                  </div>
+                  <div>
+                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="7" cy="6" r="2.5"/><circle cx="13" cy="16" r="2.5"/><path d="m6.8 8.5 4.3 6M9.3 7l4.7 6.7M9.5 5.5l6.6-1.6 2 2-1.8 2-6.9-.5M18 5.8h2.5l1.5 1.7m-3.8-.4 1 3M11.5 18l-2 3h7l-2-3M7 21h12"/></svg>Robot Demonstrations</dt>
+                    <dd>Camera views paired with measured motion and robot control commands.</dd>
+                  </div>
+                  <div>
+                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3L12 2.5Zm0 9.6 8.5-4.8M12 12.1 3.5 7.3M12 12.1v9.4"/></svg>Simulated Interactions</dt>
+                    <dd>Rendered scenes paired with known states and actions.</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+
+            <section id="training-stages-title" class="experience-view" aria-label="Unified World Modeling">
+              <h3 class="subhead">Unified World Modeling</h3>
+              <div class="experience-spread">
+                <figure class="feature-film" hidden>
+                  <div id="unified-model-film"></div>
+                  <figcaption>Clothing tasks from real robots, simulation, and human video illustrate embodied understanding, world prediction, and action generation.</figcaption>
+                </figure>
+                <ol class="training-stages" role="list">
+                  <li><span aria-hidden="true">01</span><strong>Embodied Understanding</strong><p>Identify objects, spatial relations, and task progress.</p></li>
+                  <li><span aria-hidden="true">02</span><strong>World Prediction</strong><p>Predict future frames from the scene and instruction, without action labels.</p></li>
+                  <li><span aria-hidden="true">03</span><strong>World-Action Learning</strong><p>Jointly predict frames and actions using available motion and control signals.</p></li>
+                </ol>
+              </div>
+            </section>
+
+            <figure class="corpus-totals">
+              <figcaption><strong>Training corpus</strong> Processed, annotated, and quality-checked across all three sources.</figcaption>
+              <div class="corpus-values">
+                <dl aria-label="Physical experience">
+                  <div><dt>Interaction hours</dt><dd>100K<span>+</span></dd></div>
+                  <div><dt>Episodes</dt><dd>5.6M<span>+</span></dd></div>
+                  <div><dt>Tasks</dt><dd>16K<span>+</span></dd></div>
+                </dl>
+                <dl aria-label="Semantic supervision">
+                  <div><dt>Q&amp;A records</dt><dd>119M<span>+</span></dd></div>
+                  <div><dt>Labeled subtask spans</dt><dd>26.8M<span>+</span></dd></div>
+                </dl>
+              </div>
+            </figure>
           </div>
         </section>
 
@@ -173,74 +248,6 @@
                 <p>Predicts robot actions conditioned on task semantics and predictive visual features.</p>
               </article>
             </div>
-          </div>
-        </section>
-
-        <section class="section" id="world" aria-labelledby="world-title">
-          <div class="wrap">
-            <div class="heading">
-              <h2 id="world-title"><span class="heading-phrase">Unified Learning</span> <span class="heading-phrase">from Diverse Experience</span></h2>
-              <p>HWM-0 learns how the world changes from video, and how to act from the motion and control signals available across human, robot, and simulated experience.</p>
-            </div>
-
-            <div class="experience-tabs" role="tablist" aria-label="Explore unified learning" hidden>
-              <button id="data-view-tab" role="tab" type="button" aria-controls="training-data-title">Training Data</button>
-              <button id="stages-view-tab" role="tab" type="button" aria-controls="training-stages-title">Three Training Stages</button>
-            </div>
-
-            <section id="training-data-title" class="experience-view" aria-label="Training Data">
-              <h3 class="subhead">Training Data</h3>
-              <div class="experience-spread">
-                <figure class="feature-film" hidden>
-                  <div id="ego-data-film"></div>
-                  <figcaption>Hand tracks and visual questions annotate a shirt-hanging demonstration.</figcaption>
-                </figure>
-                <dl class="source-key">
-                  <div>
-                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5.5a1.5 1.5 0 0 1 3 0V12 8.5a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-12.5 4l-3.5-4.8a1.5 1.5 0 0 1 2.2-2L7.5 14"/></svg>Human Videos</dt>
-                    <dd>Most of the recorded hours; estimated hand motion where available.</dd>
-                  </div>
-                  <div>
-                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="7" cy="6" r="2.5"/><circle cx="13" cy="16" r="2.5"/><path d="m6.8 8.5 4.3 6M9.3 7l4.7 6.7M9.5 5.5l6.6-1.6 2 2-1.8 2-6.9-.5M18 5.8h2.5l1.5 1.7m-3.8-.4 1 3M11.5 18l-2 3h7l-2-3M7 21h12"/></svg>Robot Demonstrations</dt>
-                    <dd>Camera views paired with measured motion and robot control commands.</dd>
-                  </div>
-                  <div>
-                    <dt><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3L12 2.5Zm0 9.6 8.5-4.8M12 12.1 3.5 7.3M12 12.1v9.4"/></svg>Simulated Interactions</dt>
-                    <dd>Rendered scenes paired with known states and actions.</dd>
-                  </div>
-                </dl>
-              </div>
-            </section>
-
-            <section id="training-stages-title" class="experience-view" aria-label="Three Training Stages">
-              <h3 class="subhead">Three Training Stages</h3>
-              <div class="experience-spread">
-                <figure class="feature-film" hidden>
-                  <div id="unified-model-film"></div>
-                  <figcaption>Clothing manipulation across human video, real robots, and simulation.</figcaption>
-                </figure>
-                <ol class="training-stages" role="list">
-                  <li><span aria-hidden="true">01</span><strong>Embodied Understanding</strong><p>Identify objects, spatial relations, and task progress.</p></li>
-                  <li><span aria-hidden="true">02</span><strong>World Prediction</strong><p>Predict future frames from the scene and instruction, without action labels.</p></li>
-                  <li><span aria-hidden="true">03</span><strong>World-Action Learning</strong><p>Jointly predict frames and actions using available motion and control signals.</p></li>
-                </ol>
-              </div>
-            </section>
-
-            <figure class="corpus-totals">
-              <figcaption><strong>Training corpus</strong> Processed, annotated, and quality-checked across all three sources.</figcaption>
-              <div class="corpus-values">
-                <dl aria-label="Physical experience">
-                  <div><dt>Interaction hours</dt><dd>100K<span>+</span></dd></div>
-                  <div><dt>Episodes</dt><dd>5.6M<span>+</span></dd></div>
-                  <div><dt>Tasks</dt><dd>16K<span>+</span></dd></div>
-                </dl>
-                <dl aria-label="Semantic supervision">
-                  <div><dt>Q&amp;A records</dt><dd>119M<span>+</span></dd></div>
-                  <div><dt>Labeled subtask spans</dt><dd>26.8M<span>+</span></dd></div>
-                </dl>
-              </div>
-            </figure>
           </div>
         </section>
 
@@ -487,14 +494,6 @@
     </div>
   </main>
 
-  <dialog id="overview-dialog" aria-labelledby="overview-dialog-title">
-    <div class="overview-toolbar">
-      <h2 id="overview-dialog-title">HWM-0 overview video</h2>
-      <form method="dialog"><button class="overview-close" type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
-    </div>
-    <div class="overview-player"></div>
-  </dialog>
-
   <footer class="footer">
     <div class="wrap">
       <div class="wordmark">HWM</div>
@@ -509,9 +508,9 @@
 
   <div class="chart-tip" id="chart-tip" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/content.js?v=14a3032455"></script>
+  <script src="assets/js/content.js?v=839edde92e"></script>
   <script src="assets/vendor/plyr-3.8.5/plyr.min.js"></script>
-  <script src="assets/js/site.js?v=a0e5f80985"></script>
+  <script src="assets/js/site.js?v=fb1597beca"></script>
   <script src="assets/js/embodied-understanding.js?v=d022e7c3d3"></script>
 </body>
 </html>

@@ -48,6 +48,14 @@ const viewportPlayback = (() => {
     frame = 0;
     const suspended = document.hidden || !!document.querySelector('dialog[open]');
     for (const unit of units.values()) {
+      if (!unit.play) {
+        // A user-started film keeps playing while any part of it is visible.
+        for (const video of unit.videos) {
+          if (!video.paused && video !== document.pictureInPictureElement &&
+              (suspended || unit.ratios.get(video) === 0)) video.pause();
+        }
+        continue;
+      }
       // Manual playback still stops when that individual card leaves the viewport.
       for (const video of unit.manualVideos) {
         if ((unit.ratios.get(video) || 0) < 0.1) video.pause();
@@ -66,6 +74,7 @@ const viewportPlayback = (() => {
       unit.videos.some(video => !video.paused && (unit.manual || unit.manualVideos.has(video)))
     );
     if (manualUnit) {
+      if (active && active !== manualUnit) stop(active);
       if (manualUnit.refresh) tryPlay(manualUnit, manualUnit.refresh);
       return;
     }
@@ -102,7 +111,8 @@ const viewportPlayback = (() => {
     units.get(element)?.dispose();
     if (!observer || !videos.length) return;
     const events = new AbortController();
-    const unit = {videos, play, pause, refresh, manual: false, manualVideos: new Set(), ratios: new Map()};
+    // No play callback means the scheduler can pause this unit, but never start it.
+    const unit = {videos, play, pause, refresh, manual: !play, manualVideos: new Set(), ratios: new Map()};
     unit.dispose = () => {
       stop(unit);
       events.abort();
@@ -123,7 +133,15 @@ const viewportPlayback = (() => {
       control.addEventListener('click', manualControl, {capture: true, signal: events.signal});
       control.addEventListener('keydown', manualControl, {capture: true, signal: events.signal});
     }
-    videos.forEach(video => { owners.set(video, unit); observer.observe(video); });
+    videos.forEach(video => {
+      owners.set(video, unit);
+      observer.observe(video);
+      if (!play) {
+        for (const event of ['play', 'pause', 'ended', 'leavepictureinpicture']) {
+          video.addEventListener(event, schedule, {signal: events.signal});
+        }
+      }
+    });
     units.set(element, unit);
   }
 
@@ -184,8 +202,8 @@ function mountMedia(src, element, alt, poster = null, mode = 'normal', sources =
   return true;
 }
 
-function enhanceVideoPlayer(video) {
-  const sources = new Map(JSON.parse(video.dataset.qualities || '[]'));
+function enhanceVideoPlayer(video, {qualities = JSON.parse(video.dataset.qualities || '[]'), playOverlay = false} = {}) {
+  const sources = new Map(qualities);
   const sizes = [...sources.keys()];
   const initial = sizes.find(size => sources.get(size) === video.getAttribute('src'));
   const usedSizes = new Set([initial]);
@@ -290,7 +308,7 @@ function enhanceVideoPlayer(video) {
 
   const player = new window.Plyr(video, {
     title: video.getAttribute('aria-label'),
-    controls: ['play', 'progress', 'current-time', 'mute', 'volume', 'settings', 'pip', 'fullscreen'],
+    controls: [...(playOverlay ? ['play-large'] : []), 'play', 'progress', 'current-time', 'mute', 'volume', 'settings', 'pip', 'fullscreen'],
     settings: sizes.length > 1 ? ['quality', 'speed'] : ['speed'],
     ...(sizes.length ? {quality: {default: initial, options: sizes, forced: true, onChange: changeQuality}} : {}),
     storage: {enabled: false},
@@ -4130,10 +4148,7 @@ if (content.scaling?.checkpoints?.length) {
 
 }
 
-const overviewDialog = document.getElementById('overview-dialog');
-const overviewLink = document.getElementById('overview-link');
-
-// The decorative opener plays once; the full overview only loads on request.
+// The decorative opener plays once. The full overview below is controlled by the reader.
 const openingVideo = document.querySelector('.hero-backdrop');
 const motionButton = document.querySelector('.hero-motion');
 openingVideo.poster = content.opening.poster;
@@ -4153,7 +4168,7 @@ if (openingVideo.canPlayType('video/mp4')) {
   }
 
   function updateMotion() {
-    if (!visible || document.hidden || overviewDialog.open || !wantsMotion || failed || openingVideo.ended) {
+    if (!visible || document.hidden || !wantsMotion || failed || openingVideo.ended) {
       if (!openingVideo.paused) openingVideo.pause();
       return;
     }
@@ -4199,51 +4214,24 @@ if (openingVideo.canPlayType('video/mp4')) {
   }
 }
 
-if (content.release.video) {
-  // Choose only the opening quality of the full film. The viewer controls later switches.
-  const connection = navigator.connection;
-  function overviewQuality() {
-    const slow = connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType) ||
-      (connection?.downlink > 0 && connection.downlink <= 2.5);
-    return slow && content.release.sources?.['480p'] ? '480p' : content.videoQuality.default;
+// Only warm the chosen encode as the reader approaches; playback requires a user action.
+const overviewVideo = document.getElementById('overview-video');
+if (overviewVideo) viewportPlayback.register(overviewVideo, [overviewVideo], null, () => overviewVideo.pause());
+whenMediaNear(overviewVideo, () => {
+  const {video, label, sources} = content.release;
+  // Respect an explicit data-saving preference, not the browser's estimated bandwidth.
+  const quality = navigator.connection?.saveData ? '480p' : content.videoQuality.default;
+  const src = sources?.[quality] || video;
+  if (overviewVideo.paused && !overviewVideo.currentTime && overviewVideo.getAttribute('src') !== src) {
+    overviewVideo.src = src;
   }
-  function updateOverviewLink() {
-    overviewLink.href = content.release.sources?.[overviewQuality()] || content.release.video;
-  }
-  updateOverviewLink();
-  connection?.addEventListener('change', updateOverviewLink);
-  overviewLink.hidden = false;
-  if (typeof overviewDialog.showModal === 'function') {
-    overviewLink.setAttribute('aria-haspopup', 'dialog');
-    overviewLink.setAttribute('aria-controls', overviewDialog.id);
-    let movie = null;
-    overviewLink.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      overviewDialog.showModal();
-      activeComparison?.pause();
-      document.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
-      if (!movie) {
-        const slot = overviewDialog.querySelector('.overview-player');
-        const {video, label, poster, sources} = content.release;
-        mountMedia(video, slot, label, poster, 'deferred', sources, overviewQuality());
-        movie = slot.querySelector('video');
-        movie.poster = poster;
-        if (window.Plyr) enhanceVideoPlayer(movie);
-      }
-      movie.play().catch(() => {});
-    });
-    overviewDialog.addEventListener('close', () => {
-      movie?.pause();
-      overviewLink.focus({preventScroll: true});
-    });
-    overviewDialog.addEventListener('click', event => {
-      if (event.target !== overviewDialog) return;
-      const r = overviewDialog.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) overviewDialog.close();
-    });
-  }
-}
+  overviewVideo.preload = 'metadata';
+  overviewVideo.setAttribute('aria-label', label);
+  if (window.Plyr) enhanceVideoPlayer(overviewVideo, {
+    qualities: Object.entries(sources || {}).map(([quality, url]) => [parseInt(quality, 10), url]),
+    playOverlay: true
+  });
+});
 
 for (const [id, {video, poster, label, sources}] of Object.entries(content.featureFilms)) {
   const player = document.getElementById(id);
