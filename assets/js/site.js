@@ -202,12 +202,13 @@ function mountMedia(src, element, alt, poster = null, mode = 'normal', sources =
   return true;
 }
 
-function enhanceVideoPlayer(video, {qualities = JSON.parse(video.dataset.qualities || '[]'), playOverlay = false} = {}) {
+function enhanceVideoPlayer(video, {qualities = JSON.parse(video.dataset.qualities || '[]'), playOverlay = false, fullscreenQuality = null} = {}) {
   const sources = new Map(qualities);
   const sizes = [...sources.keys()];
   const initial = sizes.find(size => sources.get(size) === video.getAttribute('src'));
   const usedSizes = new Set([initial]);
   let selected = initial;
+  let readerChoseQuality = false;
   let request = null;
   let objectUrl = null;
   let targetUrl = null;
@@ -314,11 +315,39 @@ function enhanceVideoPlayer(video, {qualities = JSON.parse(video.dataset.qualiti
     storage: {enabled: false},
     ratio: '16:9',
     hideControls: true,
-    listeners: {play: () => { viewportPlayback.manualPlayback(video); }, seek: seekFromControl},
+    listeners: {
+      play: () => { viewportPlayback.manualPlayback(video); },
+      seek: seekFromControl,
+      quality: event => {
+        if (event.type === 'click' || event.key === ' ') readerChoseQuality = true;
+      }
+    },
     loadSprite: false,
     iconUrl: 'assets/vendor/plyr-3.8.5/plyr.svg',
     blankVideo: 'data:video/mp4,'
   });
+
+  if (sources.has(fullscreenQuality)) {
+    let inlineQuality = null;
+    const enter = () => {
+      if (inlineQuality !== null || readerChoseQuality || navigator.connection?.saveData || selected === fullscreenQuality) return;
+      inlineQuality = selected;
+      player.quality = fullscreenQuality;
+    };
+    const restore = () => {
+      const previous = inlineQuality;
+      inlineQuality = null;
+      if (previous != null && !readerChoseQuality) player.quality = previous;
+    };
+    // Plyr reports both browser and CSS fullscreen; Safari also exposes native video events.
+    player.on('enterfullscreen', enter);
+    player.on('exitfullscreen', restore);
+    video.addEventListener('webkitbeginfullscreen', enter);
+    video.addEventListener('webkitendfullscreen', restore);
+    video.addEventListener('error', () => {
+      if (selected === fullscreenQuality && targetUrl === video.currentSrc) restore();
+    });
+  }
 
   // Plyr's focused Space/K shortcuts bypass its play-button listener.
   player.elements.container.addEventListener('keydown', event => {
@@ -4229,7 +4258,8 @@ whenMediaNear(overviewVideo, () => {
   overviewVideo.setAttribute('aria-label', label);
   if (window.Plyr) enhanceVideoPlayer(overviewVideo, {
     qualities: Object.entries(sources || {}).map(([quality, url]) => [parseInt(quality, 10), url]),
-    playOverlay: true
+    playOverlay: true,
+    fullscreenQuality: 1080
   });
 });
 
