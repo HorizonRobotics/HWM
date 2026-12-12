@@ -21,7 +21,7 @@
   <title>HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23415FD5'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E"/>
   <link rel="stylesheet" href="assets/vendor/plyr-3.8.5/plyr.css"/>
-  <link rel="stylesheet" href="assets/css/site.css?v=1704b39139"/>
+  <link rel="stylesheet" href="assets/css/site.css?v=ae3ade2e21"/>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -399,16 +399,35 @@
 
             <div class="agent-section" id="agent-execution">
               <h3 class="subhead">Agent-Guided Physical Execution</h3>
-              <p class="real-intro">HWM-0 serves as a physical execution foundation for external reasoning agents, translating language-based subtask instructions into robot actions.</p>
-              <div class="agent-pipeline" aria-label="Agent-to-robot execution interface">
-                <div class="pipeline-step"><strong>External Agent</strong></div>
-                <i class="pipeline-arrow" aria-hidden="true">→</i>
-                <div class="pipeline-step"><strong>Subtask Instruction</strong></div>
-                <i class="pipeline-arrow" aria-hidden="true">→</i>
-                <div class="pipeline-step accent"><strong>HWM-0</strong></div>
-                <i class="pipeline-arrow" aria-hidden="true">→</i>
-                <div class="pipeline-step"><strong>Robot Execution</strong></div>
-              </div>
+              <p class="real-intro">An external agent plans subtasks and sends natural language instructions to HWM-0 for physical execution. After execution, the agent uses visual feedback to decide whether to advance or replan.</p>
+              <figure class="agent-loop" role="img" aria-label="The external agent sends a subtask instruction to HWM-0, which drives robot execution. The agent checks the resulting state using visual feedback. If the subtask was not achieved, the agent replans from the observed state and sends a revised instruction to HWM-0. If the subtask was achieved, the agent sends the next instruction if needed.">
+                <div class="agent-loop-node agent-loop-planner">
+                  <span class="agent-loop-role">External agent</span>
+                  <strong>Plan a subtask</strong>
+                </div>
+                <div class="agent-loop-arrow agent-loop-instruction"><span>Subtask instruction</span></div>
+                <div class="agent-loop-node agent-loop-model">
+                  <strong>HWM-0</strong>
+                  <span>Predict actions</span>
+                </div>
+                <span class="agent-loop-arrow agent-loop-actions" aria-hidden="true"></span>
+                <div class="agent-loop-node agent-loop-robot">
+                  <span class="agent-loop-role">Physical world</span>
+                  <strong>Robot execution</strong>
+                </div>
+                <span class="agent-loop-observation-start" aria-hidden="true"></span>
+                <div class="agent-loop-arrow agent-loop-observation"><span>Visual feedback</span></div>
+                <div class="agent-loop-node agent-loop-check">
+                  <span class="agent-loop-role">Agent state check</span>
+                  <strong>Subtask achieved?</strong>
+                </div>
+                <dl class="agent-loop-outcomes">
+                  <dt>No</dt><dd>Replan and retry</dd>
+                  <dt>Yes</dt><dd>Next subtask, if any</dd>
+                </dl>
+                <span class="agent-loop-arrow agent-loop-return" aria-hidden="true"></span>
+                <span class="agent-loop-return-end" aria-hidden="true"></span>
+              </figure>
               <div class="demos agent-showcase" id="agent" role="group" aria-label="Agent-guided tasks"></div>
             </div>
 
