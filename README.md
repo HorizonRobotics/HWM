@@ -31,9 +31,13 @@ By learning these shared structures within a unified framework, HWM-0 turns dive
 If you use HWM-0 in your research, please cite the technical report using the [citation file](assets/CITATION.cff) or the BibTeX entry below:
 
 ```bibtex
-@article{hwm0_2026,
-  title   = {HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling},
-  author  = {{Horizon Robotics World Model Team}},
-  year    = {2026}
+@misc{hwm0_2026,
+  title         = {HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling},
+  author        = {{Horizon Robotics World Model Team}},
+  year          = {2026},
+  eprint        = {2612.24933},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.24933}
 }
 ```
