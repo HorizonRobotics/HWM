@@ -161,7 +161,7 @@ const content = {
       ]
     }
   ],
-  "reportUrl": "./assets/hwm-0-technical-report-preview.pdf",
+  "reportUrl": "https://arxiv.org/pdf/2612.24933",
   "videoQuality": {
     "default": "720p",
     "options": [
@@ -2204,7 +2204,7 @@ const content = {
       }
     ]
   },
-  "citation": "@article{hwm0_2026,\n  title   = {HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling},\n  author  = {Horizon Robotics World Model Team},\n  year    = {2026}\n}",
+  "citation": "@misc{hwm0_2026,\n  title         = {HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling},\n  author        = {{Horizon Robotics World Model Team}},\n  year          = {2026},\n  eprint        = {2612.24933},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.RO},\n  url           = {https://arxiv.org/abs/2612.24933}\n}",
   "dexterousResults": {
     "overall": {
       "ps": 84.5,

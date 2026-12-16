@@ -3946,9 +3946,18 @@ a:focus-visible {
 .citation-pre {
   margin: 0;
   padding: 16px 18px;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .citation-pre {
+    white-space: pre-line;
+    padding: 12px;
+    font-size: 12px;
+  }
 }
 
 /* Footer */
