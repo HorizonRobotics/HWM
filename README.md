@@ -12,13 +12,22 @@ cd HWM
 ./run.sh --task TurnOnElectricKettle --episodes 1
 ```
 
-On the first run, the launcher creates `.venv/`, installs the runtime, downloads the official kitchen assets and downloads the [public model weights](https://huggingface.co/HorizonRobotics/HWM-0-Robocasa365) at the pinned revision (16.14 GiB) into `assets/weights/`. It uses Python 3.12 or 3.11 from `PATH`, or installs a checksummed Python 3.11 inside `.venv/`. Later runs verify the weights locally and download only missing or damaged files.
+On the first run, the launcher creates `.venv/`, installs the runtime, and downloads the official kitchen assets and the [pinned RoboCasa365 model bundle](https://huggingface.co/HorizonRobotics/HWM-0-Robocasa365/tree/f2cb60e91d777e7f11a0cccaebb388528420a791) (16.14 GiB) into `assets/weights/`. It uses Python 3.12 or 3.11 from `PATH`, or installs a checksummed Python 3.11 inside `.venv/`. Later runs verify the weights locally and download only missing or damaged files.
 
 A prepared Conda or virtual environment is reused. To install into a fresh one, activate it and run `./install.sh`. Set `PYTHON` for a different 3.11/3.12 interpreter with `venv` and Python headers, or `WHEEL_DIR` for local flash-attention and causal-conv1d wheels. To fetch weights without a GPU, run `python -m hwm.evaluation.weights` in the installed environment.
 
 ## Evaluate
 
-Each visible GPU runs one policy server; its clients render on the same GPU. Episodes are divided across GPUs by (task, seed) and written to one result set. Custom `CHECKPOINT` and `ASSETS` paths are used as supplied. An external `--server` needs no local weights.
+Each visible GPU runs one policy server; its clients render on the same GPU. Episodes are divided across GPUs by (task, seed) and written to one result set. An external `--server` needs no local weights.
+
+To use an already downloaded model, set `CHECKPOINT` to the directory containing
+`transformer/`, `text_encoder/`, and `vae/`. The evaluator loads these components
+directly and uses this branch's evaluation configuration. The bundle's top-level
+`config.json` is release metadata.
+
+```bash
+CHECKPOINT=/path/to/models/robocasa365 ./run.sh --task TurnOnElectricKettle --episodes 1
+```
 
 ```bash
 # All 50 tasks, 50 episodes per task, on GPUs 0 and 1
@@ -28,8 +37,7 @@ CUDA_VISIBLE_DEVICES=0,1 BATCH_SIZE=2 OUTPUT=runs/full \
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `CHECKPOINT` | `assets/weights/final_ema.pt` | Policy checkpoint; override to select another file. |
-| `ASSETS` | `assets/weights/` | Directory containing the matching `frozen_vlm/` and `vae/`. |
+| `CHECKPOINT` | `assets/weights/` | RoboCasa365 model directory. |
 | `CUDA_VISIBLE_DEVICES` | All visible GPUs | Comma-separated device IDs (e.g. `0` or `1,3`). Leave unset to use all available GPUs. |
 | `BATCH_SIZE` | `2` | Maximum requests per server inference batch, independent of client count. The server waits up to 20 ms to group requests and runs a smaller batch if fewer are ready. |
 | `--suite` / `--task` | `--suite all` | Select `all`, `atomic`, `seen`, or `unseen`; alternatively, repeat `--task NAME` to select individual tasks. |

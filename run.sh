@@ -6,8 +6,6 @@ prefix=${VIRTUAL_ENV:-${CONDA_PREFIX:-$root/.venv}}
 export PYTHONPATH="$root"
 case ${1:-} in -h|--help) exec "${PYTHON:-python3}" -m hwm.evaluation.runner --help ;; esac
 
-export CHECKPOINT="${CHECKPOINT:-$root/assets/weights/final_ema.pt}"
-export ASSETS="${ASSETS:-$root/assets/weights}"
 if [[ ! -f $prefix/.hwm-ready ]] && {
     [[ $prefix == "$root/.venv" ]] || ! "$prefix/bin/python" -c 'from importlib.util import find_spec
 from pathlib import Path

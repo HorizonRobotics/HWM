@@ -38,10 +38,11 @@ def bind_client(gpu, egl):
 
 @contextmanager
 def local_servers(output, job_count):
-    from .weights import prepare_weights
+    from .weights import DEFAULT, prepare_weights
 
     pairs = devices()[:job_count]
-    prepare_weights(os.environ["CHECKPOINT"], os.environ["ASSETS"])
+    checkpoint = os.environ.get("CHECKPOINT") or str(DEFAULT)
+    prepare_weights(checkpoint)
     deadline = time.monotonic() + int(os.environ.get("READY_TIMEOUT", 1200))
     with TemporaryDirectory() as tmp, ExitStack() as stack:
         starting = []
@@ -51,8 +52,7 @@ def local_servers(output, job_count):
             stream = stack.enter_context(log.open("w"))
             proc = stack.enter_context(subprocess.Popen(
                 [sys.executable, "-P", "-u", "-m", "hwm.policy.serve",
-                 "--checkpoint", os.environ["CHECKPOINT"], "--assets", os.environ["ASSETS"],
-                 "--port", "0", "--ready-file", str(port)],
+                 "--checkpoint", checkpoint, "--port", "0", "--ready-file", str(port)],
                 env={**os.environ, "CUDA_VISIBLE_DEVICES": gpu, "HF_HUB_OFFLINE": "1"}, stdout=stream, stderr=subprocess.STDOUT))
             stack.callback(proc.terminate)
             starting.append((gpu, egl, proc, port, log))

@@ -9,7 +9,7 @@ import threading
 import time
 import traceback
 
-from ..config import load_config
+from ..config import load_config, model_files
 from ..shared.wire import MAX_BYTES, POLICY_ID, pack, unpack
 
 
@@ -18,8 +18,7 @@ MAX_BATCH_SIZE = 10
 
 def main():
     p = argparse.ArgumentParser(description="Serve one hwm0 policy on a trusted local connection.")
-    p.add_argument("--checkpoint", required=True, type=Path)
-    p.add_argument("--assets", required=True, type=Path)
+    p.add_argument("--checkpoint", required=True, type=Path, help="RoboCasa365 model directory")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=46130)
     p.add_argument("--ready-file", type=Path, help="Write the bound port once the model is ready")
@@ -27,10 +26,13 @@ def main():
     args = p.parse_args()
     if not 1 <= args.batch_size <= MAX_BATCH_SIZE:
         p.error(f"Choose --batch-size 1..{MAX_BATCH_SIZE}")
+    if not args.checkpoint.is_dir():
+        p.error("--checkpoint must be a RoboCasa365 model directory")
     from .model import Policy
-    model = Policy(args.checkpoint, args.assets)
+    model = Policy(args.checkpoint)
+    checkpoint, _, _ = model_files(args.checkpoint)
     queue = Queue(maxsize=128)
-    identity = {"policy": POLICY_ID, "checkpoint": args.checkpoint.name, "size_bytes": args.checkpoint.stat().st_size,
+    identity = {"policy": POLICY_ID, "checkpoint": args.checkpoint.name, "size_bytes": checkpoint.stat().st_size,
                 "config": load_config("policy.json"), "batch_size": args.batch_size}
 
     def worker():

@@ -1,8 +1,9 @@
 from accelerate import init_empty_weights
 import numpy as np
+from safetensors.torch import load_file
 import torch
 
-from ..config import load_config
+from ..config import load_config, model_files
 from ..shared.rgb import mosaic
 from .branches import MoTBranchBinding
 from .frontend import Frontend
@@ -16,8 +17,9 @@ def schedule(shift, device):
 
 
 class Policy(torch.nn.Module):
-    def __init__(self, checkpoint, assets, device="cuda"):
+    def __init__(self, checkpoint, device="cuda"):
         super().__init__()
+        checkpoint, vlm, vae = model_files(checkpoint)
         self.device = torch.device(device)
         cfg = load_config("policy.json")
         common = dict(text_dim=2048, freq_dim=256, eps=1e-6, patch_size=(1, 2, 2), num_heads=20, num_layers=32,
@@ -30,13 +32,14 @@ class Policy(torch.nn.Module):
                                           dim=1024, ffn_dim=4096, layers_settings=["FA"] * 32, attn_hidden_dim=2560,
                                           state_as_action_token=True, seperated_timestep=False, **common)
         self.video.action_clock_hz = 30.
-        weights = torch.load(checkpoint, map_location="cpu", weights_only=True, mmap=True)
-        for prefix, module in (("backbone.video_dit.", self.video), ("action_model.", self.action)):
+        weights = load_file(checkpoint, device="cpu")
+        prefixes = ("video_dit.", "action_dit.")
+        for prefix, module in zip(prefixes, (self.video, self.action), strict=True):
             subset = {k[len(prefix):]: weights.pop(k) for k in list(weights) if k.startswith(prefix)}
             module.load_state_dict(subset, strict=True, assign=True)
         if weights:
             raise ValueError("Unexpected checkpoint keys: " + str(list(weights)[:5]))
-        self.front = Frontend(assets, cfg)
+        self.front = Frontend(vlm, vae, cfg)
         self.attention = HWM0LayerAttention("flash")
         self.requires_grad_(False).to(torch.bfloat16).to(self.device).eval()
 

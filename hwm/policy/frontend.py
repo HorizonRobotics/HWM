@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import numpy as np
 import torch
 from diffusers import AutoencoderKLWan
@@ -11,11 +9,11 @@ from .rotary import protect_qwen35_rope
 
 
 class Frontend(torch.nn.Module):
-    def __init__(self, assets, config):
+    def __init__(self, vlm, vae, config):
         super().__init__()
-        vlm, vae = Path(assets) / "frozen_vlm", Path(assets) / "vae"
-        if not all((p / "config.json").is_file() for p in (vlm, vae)):
-            raise FileNotFoundError("Expected frozen_vlm/ and vae/ in --assets")
+        for p in (vlm, vae):
+            if not (p / "config.json").is_file():
+                raise FileNotFoundError(f"Missing configured file: {p / 'config.json'}")
         self.cfg = config
         self.vae = AutoencoderKLWan.from_pretrained(str(vae), torch_dtype=torch.bfloat16, local_files_only=True)
         self.register_buffer("mean", torch.tensor(self.vae.config.latents_mean).reshape(1, -1, 1, 1, 1))
