@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hwm-zero"
+version = "1.0.0"
+description = "HWM-0 world model for robot action prediction, fine-tuning and evaluation"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy>=1.26,<3", "msgpack>=1.1,<2", "websockets>=12,<16", "pyyaml>=6,<7"]
+
+[project.scripts]
+hwm-serve = "deploy.server:main"
+hwm-eval = "scripts.evaluate:main"
+
+[project.optional-dependencies]
+model = [
+    "torch==2.8.0+cu128", "torchvision==0.23.0+cu128", "triton==3.4.0", "accelerate==1.5.2",
+    "transformers==5.14.1", "diffusers==0.39.0", "huggingface-hub==1.33.0", "safetensors==0.8.0",
+    "flash-linear-attention==0.5.1", "fla-core==0.5.1", "einops==0.8.1",
+    "opencv-python==4.11.0.86", "pillow==11.3.0", "ninja", "tqdm",
+]
+posttrain = ["hwm-zero[model]", "deepspeed==0.17.6", "tilelang==0.1.16", "pytorch-kinematics==0.7.6", "av==16.0.1", "pyarrow>=18,<27", "scipy==1.15.3", "h5py>=3.11,<4"]
+libero = [
+    "torch>=2.4,<3", "numpy>=1.26,<2", "mujoco==3.2.3", "robosuite==1.4.0", "bddl==1.0.1",
+    "scipy>=1.10,<2", "easydict", "opencv-python>=4.10,<4.12", "matplotlib>=3.7,<4",
+    "gym==0.25.2", "cloudpickle", "future", "termcolor", "h5py",
+]
+libero-plus = [
+    "hwm-zero[libero]", "usd-core>=25.5", "wand", "scikit-image", "huggingface-hub",
+]
+robocasa365 = [
+    "numpy==2.2.5", "scipy==1.15.3", "numba==0.61.2", "mujoco==3.3.1", "gymnasium==1.3.0",
+    "qpsolvers[quadprog]", "av==18.0.0", "tqdm", "termcolor", "imageio", "h5py", "lxml",
+    "opencv-python==4.11.0.86", "pillow==11.3.0",
+]
+robotwin = [
+    "torch==2.4.1+cu124", "torchvision==0.19.1+cu124", "numpy==1.26.4", "scipy==1.10.1",
+    "opencv-python==4.10.0.84", "sapien==3.0.0b1", "mplib==0.2.1",
+    "transforms3d==0.4.2", "gymnasium==0.29.1", "trimesh==4.4.3", "open3d==0.18.0",
+    "imageio==2.34.2", "msgpack-numpy", "huggingface-hub==0.25.0",
+    "setuptools==69.5.1", "wheel", "ninja", "iopath", "pytorch-kinematics==0.7.6",
+]
+robolab = [
+    "torch==2.7.0+cu128", "torchvision==0.22.0+cu128", "numpy==1.26.0", "opencv-python==4.11.0.86",
+    "vulkan>=1.3.275,<2", "setuptools<81", "wheel<0.46", "imageio-ffmpeg",
+]
+robodojo = [
+    "torch==2.7.0+cu128", "torchvision==0.22.0+cu128", "torchaudio==2.7.0+cu128", "numpy==1.26.0",
+    "isaacsim[all,extscache]==5.1.0", "vulkan>=1.3.275,<2", "filelock==3.13.1", "typing-extensions==4.12.2",
+    "websockets==12.0", "packaging==23.0", "matplotlib",
+    "scipy==1.15.3", "opencv-python-headless==4.11.0.86", "pillow", "scikit-learn",
+    "omegaconf==2.3.0", "transforms3d", "ffmpeg", "open3d", "msgpack-numpy", "huggingface-hub", "h5py",
+    "ninja", "setuptools<81", "wheel",
+]
+mind2act = [
+    "numpy==1.26.0", "scipy>=1.11,<1.16", "opencv-python-headless==4.11.0.86", "msgpack-numpy", "h5py",
+]
+bench2dex = [
+    "numpy==1.26.4", "scipy>=1.11,<1.16", "opencv-python-headless==4.11.0.86",
+    "torch==2.7.0+cu128", "torchvision==0.22.0+cu128", "vulkan>=1.3.275,<2",
+    "h5py", "pillow", "pandas", "imageio", "tqdm", "trimesh", "zstandard", "flask", "setuptools<81",
+]
+handson = [
+    "numpy==1.26.0", "scipy>=1.11,<1.16", "opencv-python==4.11.0.86",
+    "torch==2.7.0+cu128", "torchvision==0.22.0+cu128", "isaacsim[all,extscache]==5.1.0",
+    "setuptools<81",
+    "absl-py", "av", "dm-robotics-transformations", "glfw", "gymnasium==1.2.1",
+    "numcodecs>=0.12,<0.16", "zarr<3", "tqdm", "imageio[ffmpeg]",
+    "tyro==0.9.17", "typing-extensions==4.12.2",
+]
+dexjoco = [
+    "numpy==1.26.4", "scipy>=1.11,<1.16", "opencv-python==4.11.0.86", "mujoco==3.4.0",
+    "absl-py", "av", "dm-robotics-transformations", "glfw", "gymnasium==1.0.0",
+    "numcodecs", "zarr<3", "tqdm", "imageio[ffmpeg]", "tyro",
+]
+
+[tool.setuptools.packages.find]
+# Keep the CLI and its lightweight launcher; experiment code and assets run from source.
+include = ["hwm", "hwm.*", "deploy", "scripts", "scripts.evaluation"]
+namespaces = false

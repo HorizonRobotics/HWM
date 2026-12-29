@@ -1,0 +1,3 @@
+weights: HorizonRobotics/HWM-0-HandsOn
+pythonpath: [".", "handson/handson/policies/vendor/openpi_client"]
+fixed_episodes: true

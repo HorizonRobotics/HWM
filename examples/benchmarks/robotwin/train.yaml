@@ -1,0 +1,22 @@
+training:
+  action_loss_names: [eef20, joint12]
+  steps: 10000
+  save_interval: 500
+  global_batch: 2048
+  micro_batch: 16
+  learning_rate: 1.0e-04
+  video_learning_rate: 1.0e-05
+  warmup_ratio: 0.05
+  weight_decay: 1.0e-08
+  checkpoint_layers: 16
+  workers: 8
+  dataset:
+    video_fps: 5
+    video_frames: 9
+    color_jitter: 0.2
+
+policy:
+  model:
+    action:
+      specified_action_dim: 12
+    denoising_steps: 20

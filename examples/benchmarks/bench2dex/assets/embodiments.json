@@ -1,0 +1,2775 @@
+{
+  "version": "bench2dex_named_joint_hand_wrist_v2",
+  "upstream_commit": "1adaa1be0bb462dd3d4425110cdd614b933992c9",
+  "data_revision": "513a4600d09216596e7cfd885f6b05a27d204107",
+  "assets_revision": "bf65215f844d1fca30750e4cc70d7266650abf0a",
+  "local_axis_definition": "Preserve the canonical forward/right/right-handed axes at zero wrist pose by transporting the old aligned basis into the selected wrist frame. Articulated hand wrist rotations follow FK; finger articulation does not change the EEF frame.",
+  "robots": {
+    "multi_iiwa7_with_sharpa": {
+      "urdf": "Robots_p/kuka+sharpa/multi_iiwa7_with_sharpa.urdf",
+      "hand": "sharpa",
+      "full_joint_names": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "left_thumb_CMC_FE",
+        "left_thumb_CMC_AA",
+        "left_thumb_MCP_FE",
+        "left_thumb_MCP_AA",
+        "left_thumb_IP",
+        "left_index_MCP_FE",
+        "left_index_MCP_AA",
+        "left_index_PIP",
+        "left_index_DIP",
+        "left_middle_MCP_FE",
+        "left_middle_MCP_AA",
+        "left_middle_PIP",
+        "left_middle_DIP",
+        "left_ring_MCP_FE",
+        "left_ring_MCP_AA",
+        "left_ring_PIP",
+        "left_ring_DIP",
+        "left_pinky_CMC",
+        "left_pinky_MCP_FE",
+        "left_pinky_MCP_AA",
+        "left_pinky_PIP",
+        "left_pinky_DIP",
+        "multi_A1",
+        "multi_A2",
+        "multi_A3",
+        "multi_A4",
+        "multi_A5",
+        "multi_A6",
+        "multi_A7",
+        "multi_right_thumb_CMC_FE",
+        "multi_right_thumb_CMC_AA",
+        "multi_right_thumb_MCP_FE",
+        "multi_right_thumb_MCP_AA",
+        "multi_right_thumb_IP",
+        "multi_right_index_MCP_FE",
+        "multi_right_index_MCP_AA",
+        "multi_right_index_PIP",
+        "multi_right_index_DIP",
+        "multi_right_middle_MCP_FE",
+        "multi_right_middle_MCP_AA",
+        "multi_right_middle_PIP",
+        "multi_right_middle_DIP",
+        "multi_right_ring_MCP_FE",
+        "multi_right_ring_MCP_AA",
+        "multi_right_ring_PIP",
+        "multi_right_ring_DIP",
+        "multi_right_pinky_CMC",
+        "multi_right_pinky_MCP_FE",
+        "multi_right_pinky_MCP_AA",
+        "multi_right_pinky_PIP",
+        "multi_right_pinky_DIP"
+      ],
+      "active_joint_names": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "left_thumb_CMC_FE",
+        "left_thumb_CMC_AA",
+        "left_thumb_MCP_FE",
+        "left_thumb_IP",
+        "left_index_MCP_FE",
+        "left_index_MCP_AA",
+        "left_index_PIP",
+        "left_index_DIP",
+        "left_middle_MCP_FE",
+        "left_middle_MCP_AA",
+        "left_middle_PIP",
+        "left_middle_DIP",
+        "left_ring_MCP_FE",
+        "left_ring_MCP_AA",
+        "left_ring_PIP",
+        "left_ring_DIP",
+        "left_pinky_MCP_FE",
+        "left_pinky_MCP_AA",
+        "left_pinky_PIP",
+        "left_pinky_DIP",
+        "multi_A1",
+        "multi_A2",
+        "multi_A3",
+        "multi_A4",
+        "multi_A5",
+        "multi_A6",
+        "multi_A7",
+        "multi_right_thumb_CMC_FE",
+        "multi_right_thumb_CMC_AA",
+        "multi_right_thumb_MCP_FE",
+        "multi_right_thumb_IP",
+        "multi_right_index_MCP_FE",
+        "multi_right_index_MCP_AA",
+        "multi_right_index_PIP",
+        "multi_right_index_DIP",
+        "multi_right_middle_MCP_FE",
+        "multi_right_middle_MCP_AA",
+        "multi_right_middle_PIP",
+        "multi_right_middle_DIP",
+        "multi_right_ring_MCP_FE",
+        "multi_right_ring_MCP_AA",
+        "multi_right_ring_PIP",
+        "multi_right_ring_DIP",
+        "multi_right_pinky_MCP_FE",
+        "multi_right_pinky_MCP_AA",
+        "multi_right_pinky_PIP",
+        "multi_right_pinky_DIP"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7"
+          ],
+          "hand_joint_names": [
+            "left_thumb_CMC_FE",
+            "left_thumb_CMC_AA",
+            "left_thumb_MCP_FE",
+            "left_thumb_IP",
+            "left_index_MCP_FE",
+            "left_index_MCP_AA",
+            "left_index_PIP",
+            "left_index_DIP",
+            "left_middle_MCP_FE",
+            "left_middle_MCP_AA",
+            "left_middle_PIP",
+            "left_middle_DIP",
+            "left_ring_MCP_FE",
+            "left_ring_MCP_AA",
+            "left_ring_PIP",
+            "left_ring_DIP",
+            "left_pinky_MCP_FE",
+            "left_pinky_MCP_AA",
+            "left_pinky_PIP",
+            "left_pinky_DIP"
+          ],
+          "eef_link": "left_hand_C_MC",
+          "tip_links": [
+            "left_thumb_fingertip",
+            "left_index_fingertip"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "link_7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "multi_A1",
+            "multi_A2",
+            "multi_A3",
+            "multi_A4",
+            "multi_A5",
+            "multi_A6",
+            "multi_A7"
+          ],
+          "hand_joint_names": [
+            "multi_right_thumb_CMC_FE",
+            "multi_right_thumb_CMC_AA",
+            "multi_right_thumb_MCP_FE",
+            "multi_right_thumb_IP",
+            "multi_right_index_MCP_FE",
+            "multi_right_index_MCP_AA",
+            "multi_right_index_PIP",
+            "multi_right_index_DIP",
+            "multi_right_middle_MCP_FE",
+            "multi_right_middle_MCP_AA",
+            "multi_right_middle_PIP",
+            "multi_right_middle_DIP",
+            "multi_right_ring_MCP_FE",
+            "multi_right_ring_MCP_AA",
+            "multi_right_ring_PIP",
+            "multi_right_ring_DIP",
+            "multi_right_pinky_MCP_FE",
+            "multi_right_pinky_MCP_AA",
+            "multi_right_pinky_PIP",
+            "multi_right_pinky_DIP"
+          ],
+          "eef_link": "multi_right_hand_C_MC",
+          "tip_links": [
+            "multi_right_thumb_fingertip",
+            "multi_right_index_fingertip"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "multi_link_7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "link_7",
+          "offset_xyz": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "offset_rpy": [
+            -0.1571,
+            0.314,
+            -1.571
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "multi_link_7",
+          "offset_xyz": [
+            0.05,
+            -0.05,
+            0.05
+          ],
+          "offset_rpy": [
+            -0.1571,
+            -0.314,
+            -1.571
+          ]
+        }
+      }
+    },
+    "multi_jaka_zu7_dexhand021_with_flange": {
+      "urdf": "Robots_p/jaka_zu7+dexhand021/urdf/Multi_jaka_zu7_dexhand021_with_flange_with_flange.urdf",
+      "hand": "dexhand021",
+      "full_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6",
+        "r_f_joint1_1",
+        "r_f_joint1_2",
+        "r_f_joint1_3",
+        "r_f_joint1_4",
+        "r_f_joint2_1",
+        "r_f_joint2_2",
+        "r_f_joint2_3",
+        "r_f_joint2_4",
+        "r_f_joint3_1",
+        "r_f_joint3_2",
+        "r_f_joint3_3",
+        "r_f_joint3_4",
+        "r_f_joint4_1",
+        "r_f_joint4_2",
+        "r_f_joint4_3",
+        "r_f_joint4_4",
+        "r_f_joint5_1",
+        "r_f_joint5_2",
+        "r_f_joint5_3",
+        "r_f_joint5_4",
+        "l_joint_1",
+        "l_joint_2",
+        "l_joint_3",
+        "l_joint_4",
+        "l_joint_5",
+        "l_joint_6",
+        "l_f_joint1_1",
+        "l_f_joint1_2",
+        "l_f_joint1_3",
+        "l_f_joint1_4",
+        "l_f_joint2_1",
+        "l_f_joint2_2",
+        "l_f_joint2_3",
+        "l_f_joint2_4",
+        "l_f_joint3_1",
+        "l_f_joint3_2",
+        "l_f_joint3_3",
+        "l_f_joint3_4",
+        "l_f_joint4_1",
+        "l_f_joint4_2",
+        "l_f_joint4_3",
+        "l_f_joint4_4",
+        "l_f_joint5_1",
+        "l_f_joint5_2",
+        "l_f_joint5_3",
+        "l_f_joint5_4"
+      ],
+      "active_joint_names": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6",
+        "r_f_joint1_1",
+        "r_f_joint1_2",
+        "r_f_joint1_3",
+        "r_f_joint1_4",
+        "r_f_joint2_1",
+        "r_f_joint2_2",
+        "r_f_joint2_3",
+        "r_f_joint2_4",
+        "r_f_joint3_1",
+        "r_f_joint3_2",
+        "r_f_joint3_3",
+        "r_f_joint3_4",
+        "r_f_joint4_1",
+        "r_f_joint4_2",
+        "r_f_joint4_3",
+        "r_f_joint4_4",
+        "r_f_joint5_1",
+        "r_f_joint5_2",
+        "r_f_joint5_3",
+        "r_f_joint5_4",
+        "l_joint_1",
+        "l_joint_2",
+        "l_joint_3",
+        "l_joint_4",
+        "l_joint_5",
+        "l_joint_6",
+        "l_f_joint1_1",
+        "l_f_joint1_2",
+        "l_f_joint1_3",
+        "l_f_joint1_4",
+        "l_f_joint2_1",
+        "l_f_joint2_2",
+        "l_f_joint2_3",
+        "l_f_joint2_4",
+        "l_f_joint3_1",
+        "l_f_joint3_2",
+        "l_f_joint3_3",
+        "l_f_joint3_4",
+        "l_f_joint4_1",
+        "l_f_joint4_2",
+        "l_f_joint4_3",
+        "l_f_joint4_4",
+        "l_f_joint5_1",
+        "l_f_joint5_2",
+        "l_f_joint5_3",
+        "l_f_joint5_4"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "l_joint_1",
+            "l_joint_2",
+            "l_joint_3",
+            "l_joint_4",
+            "l_joint_5",
+            "l_joint_6"
+          ],
+          "hand_joint_names": [
+            "l_f_joint1_1",
+            "l_f_joint1_2",
+            "l_f_joint1_3",
+            "l_f_joint1_4",
+            "l_f_joint2_1",
+            "l_f_joint2_2",
+            "l_f_joint2_3",
+            "l_f_joint2_4",
+            "l_f_joint3_1",
+            "l_f_joint3_2",
+            "l_f_joint3_3",
+            "l_f_joint3_4",
+            "l_f_joint4_1",
+            "l_f_joint4_2",
+            "l_f_joint4_3",
+            "l_f_joint4_4",
+            "l_f_joint5_1",
+            "l_f_joint5_2",
+            "l_f_joint5_3",
+            "l_f_joint5_4"
+          ],
+          "eef_link": "l_p_link4",
+          "tip_links": [
+            "l_f_link1_tip",
+            "l_f_link2_tip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.15138572026,
+              0.956761434718,
+              0.248374557346
+            ],
+            [
+              -0.0,
+              -0.251270508669,
+              0.967916903186
+            ],
+            [
+              0.988474766345,
+              -0.146528797541,
+              -0.038038766935
+            ]
+          ],
+          "arm_endpoint_link": "l_Link_6",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Official retargeting wrist reference p_link4; p_link0 is a remote CAD root behind the hand, not its wrist reference."
+        },
+        "right": {
+          "arm_joint_names": [
+            "joint_1",
+            "joint_2",
+            "joint_3",
+            "joint_4",
+            "joint_5",
+            "joint_6"
+          ],
+          "hand_joint_names": [
+            "r_f_joint1_1",
+            "r_f_joint1_2",
+            "r_f_joint1_3",
+            "r_f_joint1_4",
+            "r_f_joint2_1",
+            "r_f_joint2_2",
+            "r_f_joint2_3",
+            "r_f_joint2_4",
+            "r_f_joint3_1",
+            "r_f_joint3_2",
+            "r_f_joint3_3",
+            "r_f_joint3_4",
+            "r_f_joint4_1",
+            "r_f_joint4_2",
+            "r_f_joint4_3",
+            "r_f_joint4_4",
+            "r_f_joint5_1",
+            "r_f_joint5_2",
+            "r_f_joint5_3",
+            "r_f_joint5_4"
+          ],
+          "eef_link": "r_p_link4",
+          "tip_links": [
+            "r_f_link1_tip",
+            "r_f_link2_tip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.15138572026,
+              -0.956761434718,
+              0.248374557347
+            ],
+            [
+              0.262151758213,
+              -0.203412135317,
+              -0.943345090023
+            ],
+            [
+              0.953078600834,
+              0.207920802811,
+              0.220022999687
+            ]
+          ],
+          "arm_endpoint_link": "Link_6",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Official retargeting wrist reference p_link4; p_link0 is a remote CAD root behind the hand, not its wrist reference."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "l_Link_6",
+          "offset_xyz": [
+            0.05,
+            -0.05,
+            0.15
+          ],
+          "offset_rpy": [
+            -0.314,
+            0.314,
+            3.14
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "Link_6",
+          "offset_xyz": [
+            -0.05,
+            -0.05,
+            0.15
+          ],
+          "offset_rpy": [
+            -0.314,
+            -0.314,
+            3.14
+          ]
+        }
+      }
+    },
+    "multi_panda_with_allegro": {
+      "urdf": "Robots_p/panda+allegro/multi_panda_with_allegro.urdf",
+      "hand": "allegro",
+      "full_joint_names": [
+        "panda_joint1",
+        "panda_joint2",
+        "panda_joint3",
+        "panda_joint4",
+        "panda_joint5",
+        "panda_joint6",
+        "panda_joint7",
+        "joint_0_0",
+        "joint_1_0",
+        "joint_2_0",
+        "joint_3_0",
+        "joint_4_0",
+        "joint_5_0",
+        "joint_6_0",
+        "joint_7_0",
+        "joint_8_0",
+        "joint_9_0",
+        "joint_10_0",
+        "joint_11_0",
+        "joint_12_0",
+        "joint_13_0",
+        "joint_14_0",
+        "joint_15_0",
+        "multi_panda_joint1",
+        "multi_panda_joint2",
+        "multi_panda_joint3",
+        "multi_panda_joint4",
+        "multi_panda_joint5",
+        "multi_panda_joint6",
+        "multi_panda_joint7",
+        "multi_joint_0_0",
+        "multi_joint_1_0",
+        "multi_joint_2_0",
+        "multi_joint_3_0",
+        "multi_joint_4_0",
+        "multi_joint_5_0",
+        "multi_joint_6_0",
+        "multi_joint_7_0",
+        "multi_joint_8_0",
+        "multi_joint_9_0",
+        "multi_joint_10_0",
+        "multi_joint_11_0",
+        "multi_joint_12_0",
+        "multi_joint_13_0",
+        "multi_joint_14_0",
+        "multi_joint_15_0"
+      ],
+      "active_joint_names": [
+        "panda_joint1",
+        "panda_joint2",
+        "panda_joint3",
+        "panda_joint4",
+        "panda_joint5",
+        "panda_joint6",
+        "panda_joint7",
+        "joint_1_0",
+        "joint_2_0",
+        "joint_5_0",
+        "joint_6_0",
+        "joint_9_0",
+        "joint_10_0",
+        "joint_12_0",
+        "joint_13_0",
+        "joint_14_0",
+        "multi_panda_joint1",
+        "multi_panda_joint2",
+        "multi_panda_joint3",
+        "multi_panda_joint4",
+        "multi_panda_joint5",
+        "multi_panda_joint6",
+        "multi_panda_joint7",
+        "multi_joint_1_0",
+        "multi_joint_2_0",
+        "multi_joint_5_0",
+        "multi_joint_6_0",
+        "multi_joint_9_0",
+        "multi_joint_10_0",
+        "multi_joint_12_0",
+        "multi_joint_13_0",
+        "multi_joint_14_0"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "panda_joint1",
+            "panda_joint2",
+            "panda_joint3",
+            "panda_joint4",
+            "panda_joint5",
+            "panda_joint6",
+            "panda_joint7"
+          ],
+          "hand_joint_names": [
+            "joint_1_0",
+            "joint_2_0",
+            "joint_5_0",
+            "joint_6_0",
+            "joint_9_0",
+            "joint_10_0",
+            "joint_12_0",
+            "joint_13_0",
+            "joint_14_0"
+          ],
+          "eef_link": "base_link",
+          "tip_links": [
+            "link_15.0_tip",
+            "link_11.0_tip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.0,
+              -0.0,
+              1.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arm_endpoint_link": "panda_link7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "multi_panda_joint1",
+            "multi_panda_joint2",
+            "multi_panda_joint3",
+            "multi_panda_joint4",
+            "multi_panda_joint5",
+            "multi_panda_joint6",
+            "multi_panda_joint7"
+          ],
+          "hand_joint_names": [
+            "multi_joint_1_0",
+            "multi_joint_2_0",
+            "multi_joint_5_0",
+            "multi_joint_6_0",
+            "multi_joint_9_0",
+            "multi_joint_10_0",
+            "multi_joint_12_0",
+            "multi_joint_13_0",
+            "multi_joint_14_0"
+          ],
+          "eef_link": "multi_base_link",
+          "tip_links": [
+            "multi_link_15.0_tip",
+            "multi_link_3.0_tip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.0,
+              -0.0,
+              1.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arm_endpoint_link": "multi_panda_link7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "panda_link7",
+          "offset_xyz": [
+            -0.06,
+            0.05,
+            0.1
+          ],
+          "offset_rpy": [
+            0,
+            0.1571,
+            0.785
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "multi_panda_link7",
+          "offset_xyz": [
+            -0.06,
+            0.05,
+            0.1
+          ],
+          "offset_rpy": [
+            0,
+            -0.1571,
+            0.785
+          ]
+        }
+      }
+    },
+    "multi_panda_with_orca": {
+      "urdf": "Robots_p/panda+orca/multi_panda_with_orca.urdf",
+      "hand": "orca",
+      "full_joint_names": [
+        "panda_joint1",
+        "panda_joint2",
+        "panda_joint3",
+        "panda_joint4",
+        "panda_joint5",
+        "panda_joint6",
+        "panda_joint7",
+        "left_wrist",
+        "left_thumb_mcp",
+        "left_thumb_abd",
+        "left_thumb_pip",
+        "left_thumb_dip",
+        "left_index_abd",
+        "left_index_mcp",
+        "left_index_pip",
+        "left_middle_abd",
+        "left_middle_mcp",
+        "left_middle_pip",
+        "left_ring_abd",
+        "left_ring_mcp",
+        "left_ring_pip",
+        "left_pinky_abd",
+        "left_pinky_mcp",
+        "left_pinky_pip",
+        "multi_panda_joint1",
+        "multi_panda_joint2",
+        "multi_panda_joint3",
+        "multi_panda_joint4",
+        "multi_panda_joint5",
+        "multi_panda_joint6",
+        "multi_panda_joint7",
+        "right_wrist",
+        "right_thumb_mcp",
+        "right_thumb_abd",
+        "right_thumb_pip",
+        "right_thumb_dip",
+        "right_index_abd",
+        "right_index_mcp",
+        "right_index_pip",
+        "right_middle_abd",
+        "right_middle_mcp",
+        "right_middle_pip",
+        "right_ring_abd",
+        "right_ring_mcp",
+        "right_ring_pip",
+        "right_pinky_abd",
+        "right_pinky_mcp",
+        "right_pinky_pip"
+      ],
+      "active_joint_names": [
+        "panda_joint1",
+        "panda_joint2",
+        "panda_joint3",
+        "panda_joint4",
+        "panda_joint5",
+        "panda_joint6",
+        "panda_joint7",
+        "left_wrist",
+        "left_thumb_mcp",
+        "left_thumb_abd",
+        "left_thumb_pip",
+        "left_thumb_dip",
+        "left_index_mcp",
+        "left_index_pip",
+        "left_middle_mcp",
+        "left_middle_pip",
+        "left_ring_mcp",
+        "left_ring_pip",
+        "left_pinky_mcp",
+        "left_pinky_pip",
+        "multi_panda_joint1",
+        "multi_panda_joint2",
+        "multi_panda_joint3",
+        "multi_panda_joint4",
+        "multi_panda_joint5",
+        "multi_panda_joint6",
+        "multi_panda_joint7",
+        "right_wrist",
+        "right_thumb_mcp",
+        "right_thumb_abd",
+        "right_thumb_pip",
+        "right_thumb_dip",
+        "right_index_mcp",
+        "right_index_pip",
+        "right_middle_mcp",
+        "right_middle_pip",
+        "right_ring_mcp",
+        "right_ring_pip",
+        "right_pinky_mcp",
+        "right_pinky_pip"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "panda_joint1",
+            "panda_joint2",
+            "panda_joint3",
+            "panda_joint4",
+            "panda_joint5",
+            "panda_joint6",
+            "panda_joint7"
+          ],
+          "hand_joint_names": [
+            "left_wrist",
+            "left_thumb_mcp",
+            "left_thumb_abd",
+            "left_thumb_pip",
+            "left_thumb_dip",
+            "left_index_mcp",
+            "left_index_pip",
+            "left_middle_mcp",
+            "left_middle_pip",
+            "left_ring_mcp",
+            "left_ring_pip",
+            "left_pinky_mcp",
+            "left_pinky_pip"
+          ],
+          "eef_link": "left_wrist_jointbody",
+          "tip_links": [
+            "left_thumb_fingertip",
+            "left_index_fingertip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.0,
+              0.998929041734,
+              0.046268451244
+            ],
+            [
+              0.0,
+              -0.046268451244,
+              0.998929041734
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arm_endpoint_link": "panda_link7",
+          "eef_wrist_joint_names": [
+            "left_wrist"
+          ],
+          "eef_origin_kind": "last_hand_wrist_joint_center",
+          "eef_origin_note": "Last hand wrist-joint center (point4 in the connection audit), before the fixed 3.88cm palm offset; includes wrist rotation."
+        },
+        "right": {
+          "arm_joint_names": [
+            "multi_panda_joint1",
+            "multi_panda_joint2",
+            "multi_panda_joint3",
+            "multi_panda_joint4",
+            "multi_panda_joint5",
+            "multi_panda_joint6",
+            "multi_panda_joint7"
+          ],
+          "hand_joint_names": [
+            "right_wrist",
+            "right_thumb_mcp",
+            "right_thumb_abd",
+            "right_thumb_pip",
+            "right_thumb_dip",
+            "right_index_mcp",
+            "right_index_pip",
+            "right_middle_mcp",
+            "right_middle_pip",
+            "right_ring_mcp",
+            "right_ring_pip",
+            "right_pinky_mcp",
+            "right_pinky_pip"
+          ],
+          "eef_link": "multi_right_wrist_jointbody",
+          "tip_links": [
+            "multi_right_thumb_fingertip",
+            "multi_right_index_fingertip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.0,
+              0.998929041734,
+              -0.046268451243
+            ],
+            [
+              0.0,
+              0.046268451243,
+              0.998929041734
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arm_endpoint_link": "multi_panda_link7",
+          "eef_wrist_joint_names": [
+            "right_wrist"
+          ],
+          "eef_origin_kind": "last_hand_wrist_joint_center",
+          "eef_origin_note": "Last hand wrist-joint center (point4 in the connection audit), before the fixed 3.88cm palm offset; includes wrist rotation."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "panda_link7",
+          "offset_xyz": [
+            -0.06,
+            0.05,
+            0.27
+          ],
+          "offset_rpy": [
+            0.314,
+            0.1571,
+            0.785
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "multi_panda_link7",
+          "offset_xyz": [
+            -0.06,
+            0.05,
+            0.27
+          ],
+          "offset_rpy": [
+            0.314,
+            -0.1571,
+            0.785
+          ]
+        }
+      }
+    },
+    "multi_rm_65_with_revo2": {
+      "urdf": "Robots_p/rm_65+BrainCo/urdf/muitl_rm_65_with_revo2_.urdf",
+      "hand": "revo2",
+      "full_joint_names": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "right_thumb_metacarpal_joint",
+        "right_thumb_proximal_joint",
+        "right_thumb_distal_joint",
+        "right_index_proximal_joint",
+        "right_index_distal_joint",
+        "right_middle_proximal_joint",
+        "right_middle_distal_joint",
+        "right_ring_proximal_joint",
+        "right_ring_distal_joint",
+        "right_pinky_proximal_joint",
+        "right_pinky_distal_joint",
+        "l_joint1",
+        "l_joint2",
+        "l_joint3",
+        "l_joint4",
+        "l_joint5",
+        "l_joint6",
+        "left_thumb_metacarpal_joint",
+        "left_thumb_proximal_joint",
+        "left_thumb_distal_joint",
+        "left_index_proximal_joint",
+        "left_index_distal_joint",
+        "left_middle_proximal_joint",
+        "left_middle_distal_joint",
+        "left_ring_proximal_joint",
+        "left_ring_distal_joint",
+        "left_pinky_proximal_joint",
+        "left_pinky_distal_joint"
+      ],
+      "active_joint_names": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "right_thumb_metacarpal_joint",
+        "right_thumb_proximal_joint",
+        "right_index_proximal_joint",
+        "right_middle_proximal_joint",
+        "right_ring_proximal_joint",
+        "right_pinky_proximal_joint",
+        "l_joint1",
+        "l_joint2",
+        "l_joint3",
+        "l_joint4",
+        "l_joint5",
+        "l_joint6",
+        "left_thumb_metacarpal_joint",
+        "left_thumb_proximal_joint",
+        "left_index_proximal_joint",
+        "left_middle_proximal_joint",
+        "left_ring_proximal_joint",
+        "left_pinky_proximal_joint"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "l_joint1",
+            "l_joint2",
+            "l_joint3",
+            "l_joint4",
+            "l_joint5",
+            "l_joint6"
+          ],
+          "hand_joint_names": [
+            "left_thumb_metacarpal_joint",
+            "left_thumb_proximal_joint",
+            "left_index_proximal_joint",
+            "left_middle_proximal_joint",
+            "left_ring_proximal_joint",
+            "left_pinky_proximal_joint"
+          ],
+          "eef_link": "left_base_link",
+          "tip_links": [
+            "left_thumb_tip_link",
+            "left_index_tip_link"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              0.004045170012,
+              0.999991818266
+            ],
+            [
+              0.0,
+              -0.999991818266,
+              0.004045170012
+            ],
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "l_Link6",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "joint1",
+            "joint2",
+            "joint3",
+            "joint4",
+            "joint5",
+            "joint6"
+          ],
+          "hand_joint_names": [
+            "right_thumb_metacarpal_joint",
+            "right_thumb_proximal_joint",
+            "right_index_proximal_joint",
+            "right_middle_proximal_joint",
+            "right_ring_proximal_joint",
+            "right_pinky_proximal_joint"
+          ],
+          "eef_link": "right_base_link",
+          "tip_links": [
+            "right_thumb_tip_link",
+            "right_index_tip_link"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -0.004046866784,
+              0.999991811401
+            ],
+            [
+              0.0,
+              -0.999991811401,
+              -0.004046866784
+            ],
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "Link6",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "l_Link6",
+          "offset_xyz": [
+            0.06,
+            0.04,
+            0.01
+          ],
+          "offset_rpy": [
+            0.1571,
+            0.314,
+            -1.571
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "Link6",
+          "offset_xyz": [
+            0.06,
+            -0.04,
+            0.01
+          ],
+          "offset_rpy": [
+            0.1571,
+            -0.314,
+            -1.571
+          ]
+        }
+      }
+    },
+    "multi_ur5_rh56dfx_with_flange": {
+      "urdf": "Robots_p/ur5+RH56DFX/urdf/Multi_UR5_RH56DFX_with_flange.urdf",
+      "hand": "rh56dfx",
+      "full_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_thumb_1_joint",
+        "right_thumb_2_joint",
+        "right_thumb_3_joint",
+        "right_thumb_4_joint",
+        "right_index_1_joint",
+        "right_index_2_joint",
+        "right_middle_1_joint",
+        "right_middle_2_joint",
+        "right_ring_1_joint",
+        "right_ring_2_joint",
+        "right_little_1_joint",
+        "right_little_2_joint",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_thumb_1_joint",
+        "left_thumb_2_joint",
+        "left_thumb_3_joint",
+        "left_thumb_4_joint",
+        "left_index_1_joint",
+        "left_index_2_joint",
+        "left_middle_1_joint",
+        "left_middle_2_joint",
+        "left_ring_1_joint",
+        "left_ring_2_joint",
+        "left_little_1_joint",
+        "left_little_2_joint"
+      ],
+      "active_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_thumb_1_joint",
+        "right_thumb_2_joint",
+        "right_index_1_joint",
+        "right_middle_1_joint",
+        "right_ring_1_joint",
+        "right_little_1_joint",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_thumb_1_joint",
+        "left_thumb_2_joint",
+        "left_index_1_joint",
+        "left_middle_1_joint",
+        "left_ring_1_joint",
+        "left_little_1_joint"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "L_arm_shoulder_pan_joint",
+            "L_arm_shoulder_lift_joint",
+            "L_arm_elbow_joint",
+            "L_arm_wrist_1_joint",
+            "L_arm_wrist_2_joint",
+            "L_arm_wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "left_thumb_1_joint",
+            "left_thumb_2_joint",
+            "left_index_1_joint",
+            "left_middle_1_joint",
+            "left_ring_1_joint",
+            "left_little_1_joint"
+          ],
+          "eef_link": "l_base_link",
+          "tip_links": [
+            "left_thumb_tip",
+            "left_index_tip"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "L_arm_wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "shoulder_pan_joint",
+            "shoulder_lift_joint",
+            "elbow_joint",
+            "wrist_1_joint",
+            "wrist_2_joint",
+            "wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "right_thumb_1_joint",
+            "right_thumb_2_joint",
+            "right_index_1_joint",
+            "right_middle_1_joint",
+            "right_ring_1_joint",
+            "right_little_1_joint"
+          ],
+          "eef_link": "r_base_link",
+          "tip_links": [
+            "right_thumb_tip",
+            "right_index_tip"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arm_endpoint_link": "wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "L_arm_wrist_3_link",
+          "offset_xyz": [
+            -0.05,
+            0.03,
+            0.07
+          ],
+          "offset_rpy": [
+            -0.314,
+            0.314,
+            0
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "wrist_3_link",
+          "offset_xyz": [
+            0.05,
+            0.03,
+            0.07
+          ],
+          "offset_rpy": [
+            -0.314,
+            -0.314,
+            0
+          ]
+        }
+      }
+    },
+    "multi_ur5_rh5dg2_with_flange": {
+      "urdf": "Robots_p/ur5+RH5DG2/urdf/Multi_UR5_RH5DG2_with_flange.urdf",
+      "hand": "rh5dg2",
+      "full_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_thumb_yaw_joint",
+        "right_thumb_mcp_joint",
+        "right_thumb_pip_joint",
+        "right_thumb_dip_joint",
+        "right_index_pitch_joint",
+        "right_index_mcp_joint",
+        "right_index_pip_joint",
+        "right_index_dip_joint",
+        "right_middle_pitch_joint",
+        "right_middle_mcp_joint",
+        "right_middle_pip_joint",
+        "right_middle_dip_joint",
+        "right_ring_mcp_joint",
+        "right_ring_pip_joint",
+        "right_ring_dip_joint",
+        "right_pinky_mcp_joint",
+        "right_pinky_pip_joint",
+        "right_pinky_dip_joint",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_thumb_yaw_joint",
+        "left_thumb_mcp_joint",
+        "left_thumb_pip_joint",
+        "left_thumb_dip_joint",
+        "left_index_pitch_joint",
+        "left_index_mcp_joint",
+        "left_index_pip_joint",
+        "left_index_dip_joint",
+        "left_middle_pitch_joint",
+        "left_middle_mcp_joint",
+        "left_middle_pip_joint",
+        "left_middle_dip_joint",
+        "left_ring_mcp_joint",
+        "left_ring_pip_joint",
+        "left_ring_dip_joint",
+        "left_pinky_mcp_joint",
+        "left_pinky_pip_joint",
+        "left_pinky_dip_joint"
+      ],
+      "active_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_thumb_yaw_joint",
+        "right_thumb_mcp_joint",
+        "right_thumb_dip_joint",
+        "right_index_pitch_joint",
+        "right_index_mcp_joint",
+        "right_index_pip_joint",
+        "right_middle_pitch_joint",
+        "right_middle_mcp_joint",
+        "right_middle_pip_joint",
+        "right_ring_mcp_joint",
+        "right_ring_pip_joint",
+        "right_pinky_mcp_joint",
+        "right_pinky_pip_joint",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_thumb_yaw_joint",
+        "left_thumb_mcp_joint",
+        "left_thumb_dip_joint",
+        "left_index_pitch_joint",
+        "left_index_mcp_joint",
+        "left_index_pip_joint",
+        "left_middle_pitch_joint",
+        "left_middle_mcp_joint",
+        "left_middle_pip_joint",
+        "left_ring_mcp_joint",
+        "left_ring_pip_joint",
+        "left_pinky_mcp_joint",
+        "left_pinky_pip_joint"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "L_arm_shoulder_pan_joint",
+            "L_arm_shoulder_lift_joint",
+            "L_arm_elbow_joint",
+            "L_arm_wrist_1_joint",
+            "L_arm_wrist_2_joint",
+            "L_arm_wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "left_thumb_yaw_joint",
+            "left_thumb_mcp_joint",
+            "left_thumb_dip_joint",
+            "left_index_pitch_joint",
+            "left_index_mcp_joint",
+            "left_index_pip_joint",
+            "left_middle_pitch_joint",
+            "left_middle_mcp_joint",
+            "left_middle_pip_joint",
+            "left_ring_mcp_joint",
+            "left_ring_pip_joint",
+            "left_pinky_mcp_joint",
+            "left_pinky_pip_joint"
+          ],
+          "eef_link": "left_hand_base",
+          "tip_links": [
+            "left_thumb_force_sensor",
+            "left_index_force_sensor"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "L_arm_wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "shoulder_pan_joint",
+            "shoulder_lift_joint",
+            "elbow_joint",
+            "wrist_1_joint",
+            "wrist_2_joint",
+            "wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "right_thumb_yaw_joint",
+            "right_thumb_mcp_joint",
+            "right_thumb_dip_joint",
+            "right_index_pitch_joint",
+            "right_index_mcp_joint",
+            "right_index_pip_joint",
+            "right_middle_pitch_joint",
+            "right_middle_mcp_joint",
+            "right_middle_pip_joint",
+            "right_ring_mcp_joint",
+            "right_ring_pip_joint",
+            "right_pinky_mcp_joint",
+            "right_pinky_pip_joint"
+          ],
+          "eef_link": "right_hand_base",
+          "tip_links": [
+            "right_thumb_force_sensor",
+            "right_index_force_sensor"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arm_endpoint_link": "wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "L_arm_wrist_3_link",
+          "offset_xyz": [
+            -0.04,
+            0.045,
+            0.05
+          ],
+          "offset_rpy": [
+            -0.314,
+            0.314,
+            0
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "wrist_3_link",
+          "offset_xyz": [
+            0.04,
+            0.045,
+            0.05
+          ],
+          "offset_rpy": [
+            -0.314,
+            -0.314,
+            0
+          ]
+        }
+      }
+    },
+    "multi_ur5_schunk_hand_with_flange": {
+      "urdf": "Robots_p/ur5+schunk_hand/urdf/Multi_UR5_schunk_hand_with_flange.urdf",
+      "hand": "schunk_svh",
+      "full_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_hand_Thumb_Flexion",
+        "right_hand_Thumb_Opposition",
+        "right_hand_j5",
+        "right_hand_j3",
+        "right_hand_j4",
+        "right_hand_Index_Finger_Distal",
+        "right_hand_Index_Finger_Proximal",
+        "right_hand_j14",
+        "right_hand_Middle_Finger_Proximal",
+        "right_hand_Middle_Finger_Distal",
+        "right_hand_j15",
+        "right_hand_Ring_Finger",
+        "right_hand_j12",
+        "right_hand_j16",
+        "right_hand_Pinky",
+        "right_hand_j13",
+        "right_hand_j17",
+        "right_hand_index_spread",
+        "right_hand_ring_spread",
+        "right_hand_Finger_Spread",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_hand_Thumb_Flexion",
+        "left_hand_Thumb_Opposition",
+        "left_hand_j5",
+        "left_hand_j3",
+        "left_hand_j4",
+        "left_hand_Index_Finger_Distal",
+        "left_hand_Index_Finger_Proximal",
+        "left_hand_j14",
+        "left_hand_Middle_Finger_Proximal",
+        "left_hand_Middle_Finger_Distal",
+        "left_hand_j15",
+        "left_hand_Ring_Finger",
+        "left_hand_j12",
+        "left_hand_j16",
+        "left_hand_Pinky",
+        "left_hand_j13",
+        "left_hand_j17",
+        "left_hand_index_spread",
+        "left_hand_ring_spread",
+        "left_hand_Finger_Spread"
+      ],
+      "active_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_hand_Thumb_Flexion",
+        "right_hand_Thumb_Opposition",
+        "right_hand_Index_Finger_Distal",
+        "right_hand_Index_Finger_Proximal",
+        "right_hand_Middle_Finger_Proximal",
+        "right_hand_Middle_Finger_Distal",
+        "right_hand_Ring_Finger",
+        "right_hand_Pinky",
+        "right_hand_Finger_Spread",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_hand_Thumb_Flexion",
+        "left_hand_Thumb_Opposition",
+        "left_hand_Index_Finger_Distal",
+        "left_hand_Index_Finger_Proximal",
+        "left_hand_Middle_Finger_Proximal",
+        "left_hand_Middle_Finger_Distal",
+        "left_hand_Ring_Finger",
+        "left_hand_Pinky",
+        "left_hand_Finger_Spread"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "L_arm_shoulder_pan_joint",
+            "L_arm_shoulder_lift_joint",
+            "L_arm_elbow_joint",
+            "L_arm_wrist_1_joint",
+            "L_arm_wrist_2_joint",
+            "L_arm_wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "left_hand_Thumb_Flexion",
+            "left_hand_Thumb_Opposition",
+            "left_hand_Index_Finger_Distal",
+            "left_hand_Index_Finger_Proximal",
+            "left_hand_Middle_Finger_Proximal",
+            "left_hand_Middle_Finger_Distal",
+            "left_hand_Ring_Finger",
+            "left_hand_Pinky",
+            "left_hand_Finger_Spread"
+          ],
+          "eef_link": "left_hand_base_link",
+          "tip_links": [
+            "left_hand_c__thtip",
+            "left_hand_t__fftip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.0,
+              0.990578468442,
+              0.136946332043
+            ],
+            [
+              -0.0,
+              -0.136946332043,
+              0.990578468442
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "L_arm_wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "shoulder_pan_joint",
+            "shoulder_lift_joint",
+            "elbow_joint",
+            "wrist_1_joint",
+            "wrist_2_joint",
+            "wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "right_hand_Thumb_Flexion",
+            "right_hand_Thumb_Opposition",
+            "right_hand_Index_Finger_Distal",
+            "right_hand_Index_Finger_Proximal",
+            "right_hand_Middle_Finger_Proximal",
+            "right_hand_Middle_Finger_Distal",
+            "right_hand_Ring_Finger",
+            "right_hand_Pinky",
+            "right_hand_Finger_Spread"
+          ],
+          "eef_link": "right_hand_base_link",
+          "tip_links": [
+            "right_hand_c__thtip",
+            "right_hand_t__fftip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.0,
+              0.990578468442,
+              -0.136946332043
+            ],
+            [
+              0.0,
+              0.136946332043,
+              0.990578468442
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "L_arm_wrist_3_link",
+          "offset_xyz": [
+            -0.05,
+            0.04,
+            0.06
+          ],
+          "offset_rpy": [
+            -0.1571,
+            0.314,
+            0
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "wrist_3_link",
+          "offset_xyz": [
+            0.05,
+            0.04,
+            0.06
+          ],
+          "offset_rpy": [
+            -0.1571,
+            -0.314,
+            0
+          ]
+        }
+      }
+    },
+    "multi_ur5_shadow_hand_with_flange": {
+      "urdf": "Robots_p/ur5+shadow_hand/urdf/Multi_UR5_shadow_hand_with_flange.urdf",
+      "hand": "shadow",
+      "full_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "WRJ2",
+        "WRJ1",
+        "FFJ4",
+        "FFJ3",
+        "FFJ2",
+        "FFJ1",
+        "MFJ4",
+        "MFJ3",
+        "MFJ2",
+        "MFJ1",
+        "RFJ4",
+        "RFJ3",
+        "RFJ2",
+        "RFJ1",
+        "LFJ5",
+        "LFJ4",
+        "LFJ3",
+        "LFJ2",
+        "LFJ1",
+        "THJ5",
+        "THJ4",
+        "THJ3",
+        "THJ2",
+        "THJ1",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "l_WRJ2",
+        "l_WRJ1",
+        "l_FFJ4",
+        "l_FFJ3",
+        "l_FFJ2",
+        "l_FFJ1",
+        "l_MFJ4",
+        "l_MFJ3",
+        "l_MFJ2",
+        "l_MFJ1",
+        "l_RFJ4",
+        "l_RFJ3",
+        "l_RFJ2",
+        "l_RFJ1",
+        "l_LFJ5",
+        "l_LFJ4",
+        "l_LFJ3",
+        "l_LFJ2",
+        "l_LFJ1",
+        "l_THJ5",
+        "l_THJ4",
+        "l_THJ3",
+        "l_THJ2",
+        "l_THJ1"
+      ],
+      "active_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "WRJ2",
+        "WRJ1",
+        "FFJ4",
+        "FFJ3",
+        "FFJ2",
+        "FFJ1",
+        "MFJ4",
+        "MFJ3",
+        "MFJ2",
+        "MFJ1",
+        "RFJ4",
+        "RFJ3",
+        "RFJ2",
+        "RFJ1",
+        "LFJ4",
+        "LFJ3",
+        "LFJ2",
+        "LFJ1",
+        "THJ5",
+        "THJ4",
+        "THJ2",
+        "THJ1",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "l_WRJ2",
+        "l_WRJ1",
+        "l_FFJ4",
+        "l_FFJ3",
+        "l_FFJ2",
+        "l_FFJ1",
+        "l_MFJ4",
+        "l_MFJ3",
+        "l_MFJ2",
+        "l_MFJ1",
+        "l_RFJ4",
+        "l_RFJ3",
+        "l_RFJ2",
+        "l_RFJ1",
+        "l_LFJ4",
+        "l_LFJ3",
+        "l_LFJ2",
+        "l_LFJ1",
+        "l_THJ5",
+        "l_THJ4",
+        "l_THJ2",
+        "l_THJ1"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "L_arm_shoulder_pan_joint",
+            "L_arm_shoulder_lift_joint",
+            "L_arm_elbow_joint",
+            "L_arm_wrist_1_joint",
+            "L_arm_wrist_2_joint",
+            "L_arm_wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "l_WRJ2",
+            "l_WRJ1",
+            "l_FFJ4",
+            "l_FFJ3",
+            "l_FFJ2",
+            "l_FFJ1",
+            "l_MFJ4",
+            "l_MFJ3",
+            "l_MFJ2",
+            "l_MFJ1",
+            "l_RFJ4",
+            "l_RFJ3",
+            "l_RFJ2",
+            "l_RFJ1",
+            "l_LFJ4",
+            "l_LFJ3",
+            "l_LFJ2",
+            "l_LFJ1",
+            "l_THJ5",
+            "l_THJ4",
+            "l_THJ2",
+            "l_THJ1"
+          ],
+          "eef_link": "l_palm",
+          "tip_links": [
+            "l_thtip",
+            "l_fftip"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "L_arm_wrist_3_link",
+          "eef_wrist_joint_names": [
+            "l_WRJ2",
+            "l_WRJ1"
+          ],
+          "eef_origin_kind": "last_hand_wrist_joint_center",
+          "eef_origin_note": "WRJ1 child palm origin is the second/last wrist-joint center; WRJ2 and WRJ1 both contribute to the shared EEF pose."
+        },
+        "right": {
+          "arm_joint_names": [
+            "shoulder_pan_joint",
+            "shoulder_lift_joint",
+            "elbow_joint",
+            "wrist_1_joint",
+            "wrist_2_joint",
+            "wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "WRJ2",
+            "WRJ1",
+            "FFJ4",
+            "FFJ3",
+            "FFJ2",
+            "FFJ1",
+            "MFJ4",
+            "MFJ3",
+            "MFJ2",
+            "MFJ1",
+            "RFJ4",
+            "RFJ3",
+            "RFJ2",
+            "RFJ1",
+            "LFJ4",
+            "LFJ3",
+            "LFJ2",
+            "LFJ1",
+            "THJ5",
+            "THJ4",
+            "THJ2",
+            "THJ1"
+          ],
+          "eef_link": "palm",
+          "tip_links": [
+            "thtip",
+            "fftip"
+          ],
+          "eef_from_aligned": [
+            [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "wrist_3_link",
+          "eef_wrist_joint_names": [
+            "WRJ2",
+            "WRJ1"
+          ],
+          "eef_origin_kind": "last_hand_wrist_joint_center",
+          "eef_origin_note": "WRJ1 child palm origin is the second/last wrist-joint center; WRJ2 and WRJ1 both contribute to the shared EEF pose."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "L_arm_wrist_3_link",
+          "offset_xyz": [
+            -0.05,
+            0.08,
+            0.25
+          ],
+          "offset_rpy": [
+            0,
+            0.314,
+            0
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "wrist_3_link",
+          "offset_xyz": [
+            0.05,
+            0.08,
+            0.25
+          ],
+          "offset_rpy": [
+            0,
+            -0.314,
+            0
+          ]
+        }
+      }
+    },
+    "multi_ur5_wuji_with_flange": {
+      "urdf": "Robots_p/ur5+wuji/urdf/Multi_UR5_wuji_with_flange.urdf",
+      "hand": "wuji",
+      "full_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_finger1_joint1",
+        "right_finger1_joint2",
+        "right_finger1_joint3",
+        "right_finger1_joint4",
+        "right_finger2_joint1",
+        "right_finger2_joint2",
+        "right_finger2_joint3",
+        "right_finger2_joint4",
+        "right_finger3_joint1",
+        "right_finger3_joint2",
+        "right_finger3_joint3",
+        "right_finger3_joint4",
+        "right_finger4_joint1",
+        "right_finger4_joint2",
+        "right_finger4_joint3",
+        "right_finger4_joint4",
+        "right_finger5_joint1",
+        "right_finger5_joint2",
+        "right_finger5_joint3",
+        "right_finger5_joint4",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_finger1_joint1",
+        "left_finger1_joint2",
+        "left_finger1_joint3",
+        "left_finger1_joint4",
+        "left_finger2_joint1",
+        "left_finger2_joint2",
+        "left_finger2_joint3",
+        "left_finger2_joint4",
+        "left_finger3_joint1",
+        "left_finger3_joint2",
+        "left_finger3_joint3",
+        "left_finger3_joint4",
+        "left_finger4_joint1",
+        "left_finger4_joint2",
+        "left_finger4_joint3",
+        "left_finger4_joint4",
+        "left_finger5_joint1",
+        "left_finger5_joint2",
+        "left_finger5_joint3",
+        "left_finger5_joint4"
+      ],
+      "active_joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_finger1_joint1",
+        "right_finger1_joint2",
+        "right_finger1_joint3",
+        "right_finger1_joint4",
+        "right_finger2_joint1",
+        "right_finger2_joint2",
+        "right_finger2_joint3",
+        "right_finger2_joint4",
+        "right_finger3_joint1",
+        "right_finger3_joint2",
+        "right_finger3_joint3",
+        "right_finger3_joint4",
+        "right_finger4_joint1",
+        "right_finger4_joint2",
+        "right_finger4_joint3",
+        "right_finger4_joint4",
+        "right_finger5_joint1",
+        "right_finger5_joint2",
+        "right_finger5_joint3",
+        "right_finger5_joint4",
+        "L_arm_shoulder_pan_joint",
+        "L_arm_shoulder_lift_joint",
+        "L_arm_elbow_joint",
+        "L_arm_wrist_1_joint",
+        "L_arm_wrist_2_joint",
+        "L_arm_wrist_3_joint",
+        "left_finger1_joint1",
+        "left_finger1_joint2",
+        "left_finger1_joint3",
+        "left_finger1_joint4",
+        "left_finger2_joint1",
+        "left_finger2_joint2",
+        "left_finger2_joint3",
+        "left_finger2_joint4",
+        "left_finger3_joint1",
+        "left_finger3_joint2",
+        "left_finger3_joint3",
+        "left_finger3_joint4",
+        "left_finger4_joint1",
+        "left_finger4_joint2",
+        "left_finger4_joint3",
+        "left_finger4_joint4",
+        "left_finger5_joint1",
+        "left_finger5_joint2",
+        "left_finger5_joint3",
+        "left_finger5_joint4"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "L_arm_shoulder_pan_joint",
+            "L_arm_shoulder_lift_joint",
+            "L_arm_elbow_joint",
+            "L_arm_wrist_1_joint",
+            "L_arm_wrist_2_joint",
+            "L_arm_wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "left_finger1_joint1",
+            "left_finger1_joint2",
+            "left_finger1_joint3",
+            "left_finger1_joint4",
+            "left_finger2_joint1",
+            "left_finger2_joint2",
+            "left_finger2_joint3",
+            "left_finger2_joint4",
+            "left_finger3_joint1",
+            "left_finger3_joint2",
+            "left_finger3_joint3",
+            "left_finger3_joint4",
+            "left_finger4_joint1",
+            "left_finger4_joint2",
+            "left_finger4_joint3",
+            "left_finger4_joint4",
+            "left_finger5_joint1",
+            "left_finger5_joint2",
+            "left_finger5_joint3",
+            "left_finger5_joint4"
+          ],
+          "eef_link": "left_palm_link",
+          "tip_links": [
+            "left_finger1_tip_link",
+            "left_finger2_tip_link"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -0.056682422194,
+              0.998392259091
+            ],
+            [
+              -0.0,
+              -0.998392259091,
+              -0.056682422194
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "L_arm_wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "shoulder_pan_joint",
+            "shoulder_lift_joint",
+            "elbow_joint",
+            "wrist_1_joint",
+            "wrist_2_joint",
+            "wrist_3_joint"
+          ],
+          "hand_joint_names": [
+            "right_finger1_joint1",
+            "right_finger1_joint2",
+            "right_finger1_joint3",
+            "right_finger1_joint4",
+            "right_finger2_joint1",
+            "right_finger2_joint2",
+            "right_finger2_joint3",
+            "right_finger2_joint4",
+            "right_finger3_joint1",
+            "right_finger3_joint2",
+            "right_finger3_joint3",
+            "right_finger3_joint4",
+            "right_finger4_joint1",
+            "right_finger4_joint2",
+            "right_finger4_joint3",
+            "right_finger4_joint4",
+            "right_finger5_joint1",
+            "right_finger5_joint2",
+            "right_finger5_joint3",
+            "right_finger5_joint4"
+          ],
+          "eef_link": "right_palm_link",
+          "tip_links": [
+            "right_finger1_tip_link",
+            "right_finger2_tip_link"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              0.05668180041,
+              0.998392294393
+            ],
+            [
+              0.0,
+              -0.998392294393,
+              0.05668180041
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "wrist_3_link",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "L_arm_wrist_3_link",
+          "offset_xyz": [
+            -0.03,
+            0.04,
+            0.07
+          ],
+          "offset_rpy": [
+            -0.1571,
+            0.314,
+            0
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "wrist_3_link",
+          "offset_xyz": [
+            0.03,
+            0.04,
+            0.07
+          ],
+          "offset_rpy": [
+            -0.1571,
+            -0.314,
+            0
+          ]
+        }
+      }
+    },
+    "multi_xarm7_with_ability": {
+      "urdf": "Robots_p/xarm+ability/multi_xarm7_with_ability.urdf",
+      "hand": "ability",
+      "full_joint_names": [
+        "xarm_l_joint1",
+        "xarm_l_joint2",
+        "xarm_l_joint3",
+        "xarm_l_joint4",
+        "xarm_l_joint5",
+        "xarm_l_joint6",
+        "xarm_l_joint7",
+        "index_q1",
+        "index_q2",
+        "middle_q1",
+        "middle_q2",
+        "ring_q1",
+        "ring_q2",
+        "pinky_q1",
+        "pinky_q2",
+        "thumb_q1",
+        "thumb_q2",
+        "multi_xarm_r_joint1",
+        "multi_xarm_r_joint2",
+        "multi_xarm_r_joint3",
+        "multi_xarm_r_joint4",
+        "multi_xarm_r_joint5",
+        "multi_xarm_r_joint6",
+        "multi_xarm_r_joint7",
+        "multi_index_q1",
+        "multi_index_q2",
+        "multi_middle_q1",
+        "multi_middle_q2",
+        "multi_ring_q1",
+        "multi_ring_q2",
+        "multi_pinky_q1",
+        "multi_pinky_q2",
+        "multi_thumb_q1",
+        "multi_thumb_q2"
+      ],
+      "active_joint_names": [
+        "xarm_l_joint1",
+        "xarm_l_joint2",
+        "xarm_l_joint3",
+        "xarm_l_joint4",
+        "xarm_l_joint5",
+        "xarm_l_joint6",
+        "xarm_l_joint7",
+        "index_q1",
+        "middle_q1",
+        "ring_q1",
+        "pinky_q1",
+        "thumb_q1",
+        "thumb_q2",
+        "multi_xarm_r_joint1",
+        "multi_xarm_r_joint2",
+        "multi_xarm_r_joint3",
+        "multi_xarm_r_joint4",
+        "multi_xarm_r_joint5",
+        "multi_xarm_r_joint6",
+        "multi_xarm_r_joint7",
+        "multi_index_q1",
+        "multi_middle_q1",
+        "multi_ring_q1",
+        "multi_pinky_q1",
+        "multi_thumb_q1",
+        "multi_thumb_q2"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "xarm_l_joint1",
+            "xarm_l_joint2",
+            "xarm_l_joint3",
+            "xarm_l_joint4",
+            "xarm_l_joint5",
+            "xarm_l_joint6",
+            "xarm_l_joint7"
+          ],
+          "hand_joint_names": [
+            "index_q1",
+            "middle_q1",
+            "ring_q1",
+            "pinky_q1",
+            "thumb_q1",
+            "thumb_q2"
+          ],
+          "eef_link": "base",
+          "tip_links": [
+            "thumb_anchor",
+            "index_anchor"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              0.99942594714,
+              0.033878845666
+            ],
+            [
+              0.0,
+              -0.033878845666,
+              0.99942594714
+            ],
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "xarm_l_link7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        },
+        "right": {
+          "arm_joint_names": [
+            "multi_xarm_r_joint1",
+            "multi_xarm_r_joint2",
+            "multi_xarm_r_joint3",
+            "multi_xarm_r_joint4",
+            "multi_xarm_r_joint5",
+            "multi_xarm_r_joint6",
+            "multi_xarm_r_joint7"
+          ],
+          "hand_joint_names": [
+            "multi_index_q1",
+            "multi_middle_q1",
+            "multi_ring_q1",
+            "multi_pinky_q1",
+            "multi_thumb_q1",
+            "multi_thumb_q2"
+          ],
+          "eef_link": "multi_base",
+          "tip_links": [
+            "multi_thumb_anchor",
+            "multi_index_anchor"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              0.99942594714,
+              -0.033878845666
+            ],
+            [
+              0.0,
+              0.033878845666,
+              0.99942594714
+            ],
+            [
+              1.0,
+              -0.0,
+              0.0
+            ]
+          ],
+          "arm_endpoint_link": "multi_xarm_r_link7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Explicit hand-side mounting reference; reviewed against both the assembly URDF and replay RGB."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "xarm_l_link7",
+          "offset_xyz": [
+            -0.03,
+            0.05,
+            0.02
+          ],
+          "offset_rpy": [
+            0,
+            0.314,
+            0.0
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "multi_xarm_r_link7",
+          "offset_xyz": [
+            0.03,
+            0.05,
+            0.02
+          ],
+          "offset_rpy": [
+            0,
+            -0.314,
+            0.0
+          ]
+        }
+      }
+    },
+    "multi_xarm7_with_leap": {
+      "urdf": "Robots_p/xarm+leap/multi_xarm7_with_leap.urdf",
+      "hand": "leap",
+      "full_joint_names": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "joint7",
+        "leap_l_0",
+        "leap_l_1",
+        "leap_l_2",
+        "leap_l_3",
+        "leap_l_4",
+        "leap_l_5",
+        "leap_l_6",
+        "leap_l_7",
+        "leap_l_8",
+        "leap_l_9",
+        "leap_l_10",
+        "leap_l_11",
+        "leap_l_12",
+        "leap_l_13",
+        "leap_l_14",
+        "leap_l_15",
+        "multi_joint1",
+        "multi_joint2",
+        "multi_joint3",
+        "multi_joint4",
+        "multi_joint5",
+        "multi_joint6",
+        "multi_joint7",
+        "multi_leap_r_0",
+        "multi_leap_r_1",
+        "multi_leap_r_2",
+        "multi_leap_r_3",
+        "multi_leap_r_4",
+        "multi_leap_r_5",
+        "multi_leap_r_6",
+        "multi_leap_r_7",
+        "multi_leap_r_8",
+        "multi_leap_r_9",
+        "multi_leap_r_10",
+        "multi_leap_r_11",
+        "multi_leap_r_12",
+        "multi_leap_r_13",
+        "multi_leap_r_14",
+        "multi_leap_r_15"
+      ],
+      "active_joint_names": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "joint7",
+        "leap_l_1",
+        "leap_l_2",
+        "leap_l_3",
+        "leap_l_5",
+        "leap_l_6",
+        "leap_l_7",
+        "leap_l_9",
+        "leap_l_10",
+        "leap_l_11",
+        "leap_l_12",
+        "leap_l_13",
+        "leap_l_14",
+        "leap_l_15",
+        "multi_joint1",
+        "multi_joint2",
+        "multi_joint3",
+        "multi_joint4",
+        "multi_joint5",
+        "multi_joint6",
+        "multi_joint7",
+        "multi_leap_r_1",
+        "multi_leap_r_2",
+        "multi_leap_r_3",
+        "multi_leap_r_5",
+        "multi_leap_r_6",
+        "multi_leap_r_7",
+        "multi_leap_r_9",
+        "multi_leap_r_10",
+        "multi_leap_r_11",
+        "multi_leap_r_12",
+        "multi_leap_r_13",
+        "multi_leap_r_14",
+        "multi_leap_r_15"
+      ],
+      "sides": {
+        "left": {
+          "arm_joint_names": [
+            "joint1",
+            "joint2",
+            "joint3",
+            "joint4",
+            "joint5",
+            "joint6",
+            "joint7"
+          ],
+          "hand_joint_names": [
+            "leap_l_1",
+            "leap_l_2",
+            "leap_l_3",
+            "leap_l_5",
+            "leap_l_6",
+            "leap_l_7",
+            "leap_l_9",
+            "leap_l_10",
+            "leap_l_11",
+            "leap_l_12",
+            "leap_l_13",
+            "leap_l_14",
+            "leap_l_15"
+          ],
+          "eef_link": "leap_l_base",
+          "tip_links": [
+            "leap_l_thumb_tip_head",
+            "leap_l_index_tip_head"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              0.0,
+              1.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "link7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Hand base is the mounting/wrist frame and coincides with the arm endpoint. palm_lower is a displaced mesh/finger-assembly frame and must not be substituted."
+        },
+        "right": {
+          "arm_joint_names": [
+            "multi_joint1",
+            "multi_joint2",
+            "multi_joint3",
+            "multi_joint4",
+            "multi_joint5",
+            "multi_joint6",
+            "multi_joint7"
+          ],
+          "hand_joint_names": [
+            "multi_leap_r_1",
+            "multi_leap_r_2",
+            "multi_leap_r_3",
+            "multi_leap_r_5",
+            "multi_leap_r_6",
+            "multi_leap_r_7",
+            "multi_leap_r_9",
+            "multi_leap_r_10",
+            "multi_leap_r_11",
+            "multi_leap_r_12",
+            "multi_leap_r_13",
+            "multi_leap_r_14",
+            "multi_leap_r_15"
+          ],
+          "eef_link": "multi_leap_r_base",
+          "tip_links": [
+            "multi_leap_r_thumb_tip_head",
+            "multi_leap_r_index_tip_head"
+          ],
+          "eef_from_aligned": [
+            [
+              -0.0,
+              -6.271e-09,
+              1.0
+            ],
+            [
+              -0.0,
+              -1.0,
+              -6.271e-09
+            ],
+            [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          ],
+          "arm_endpoint_link": "multi_link7",
+          "eef_wrist_joint_names": [],
+          "eef_origin_kind": "hand_mount_or_wrist_reference",
+          "eef_origin_note": "Hand base is the mounting/wrist frame and coincides with the arm endpoint. palm_lower is a displaced mesh/finger-assembly frame and must not be substituted."
+        }
+      },
+      "replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "link7",
+          "offset_xyz": [
+            0.06,
+            0.04,
+            0
+          ],
+          "offset_rpy": [
+            -0.1571,
+            0.314,
+            -1.571
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "multi_link7",
+          "offset_xyz": [
+            0.06,
+            -0.04,
+            0
+          ],
+          "offset_rpy": [
+            -0.1571,
+            -0.314,
+            -1.571
+          ]
+        }
+      },
+      "legacy_replay_wrist_mounts": {
+        "cam_wrist_left": {
+          "parent_link": "link7",
+          "offset_xyz": [
+            0.05,
+            0.04,
+            -0.03
+          ],
+          "offset_rpy": [
+            -0.1571,
+            0.314,
+            -1.571
+          ]
+        },
+        "cam_wrist_right": {
+          "parent_link": "multi_link7",
+          "offset_xyz": [
+            0.05,
+            -0.04,
+            -0.03
+          ],
+          "offset_rpy": [
+            -0.1571,
+            -0.314,
+            -1.571
+          ]
+        }
+      },
+      "legacy_replay_provenance": "Released task51: same-row extrinsics; offset recovered from 684 paired wrist poses (full-rank nine-variable rigid translation solve, max residual 1e-6m). Candidates must pass per-episode two-wrist and stationary-root checks."
+    }
+  },
+  "eef_origin_definition": "Hand-side wrist connection: articulated hands use the last wrist-joint center; fixed hands use an explicitly audited hand mounting/wrist-reference frame. Never infer from the last arm joint index."
+}

@@ -1,0 +1,16 @@
+*.egg-info/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+runs/
+assets/weights/
+assets/sim_assets/
+assets/datasets/
+venv/
+.venv/
+.venv-isaac/
+/checkpoints/
+.cache
+
+/outputs/

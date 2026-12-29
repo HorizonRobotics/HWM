@@ -1,0 +1,106 @@
+[
+  {
+    "task": "03_wine_glass_plate_balance",
+    "robot_key": "multi_xarm7_with_ability"
+  },
+  {
+    "task": "06_fruit_bowl_loading",
+    "robot_key": "multi_ur5_rh56dfx_with_flange"
+  },
+  {
+    "task": "07_citrus_plate_loading",
+    "robot_key": "multi_ur5_rh5dg2_with_flange"
+  },
+  {
+    "task": "08_frypan_stand_pour",
+    "robot_key": "multi_ur5_schunk_hand_with_flange"
+  },
+  {
+    "task": "09_cleaner_moisturizer_box_loading",
+    "robot_key": "multi_xarm7_with_leap"
+  },
+  {
+    "task": "12_screwdriver_box_and_hammer",
+    "robot_key": "multi_ur5_rh56dfx_with_flange"
+  },
+  {
+    "task": "21_condiment_box_loading",
+    "robot_key": "multi_ur5_wuji_with_flange"
+  },
+  {
+    "task": "22_tool_box_loading",
+    "robot_key": "multi_panda_with_orca"
+  },
+  {
+    "task": "24_stationery_category_sorting",
+    "robot_key": "multi_rm_65_with_revo2"
+  },
+  {
+    "task": "26_canned_food_tray_line_arrangement",
+    "robot_key": "multi_iiwa7_with_sharpa"
+  },
+  {
+    "task": "27_ball_box_loading",
+    "robot_key": "multi_ur5_wuji_with_flange"
+  },
+  {
+    "task": "32_baking_tray_prep_with_tools",
+    "robot_key": "multi_iiwa7_with_sharpa"
+  },
+  {
+    "task": "34_fridge_wine_interhand_pour",
+    "robot_key": "multi_ur5_rh5dg2_with_flange"
+  },
+  {
+    "task": "42_trash_disposal",
+    "robot_key": "multi_ur5_rh56dfx_with_flange"
+  },
+  {
+    "task": "43_fridge_fruit_shelf_sorting",
+    "robot_key": "multi_ur5_shadow_hand_with_flange"
+  },
+  {
+    "task": "44_microwave_bowl_loading",
+    "robot_key": "multi_ur5_schunk_hand_with_flange"
+  },
+  {
+    "task": "51_toilet_lid_cleaner_pour",
+    "robot_key": "multi_xarm7_with_leap"
+  },
+  {
+    "task": "60_breadbasket_fast_food_loading",
+    "robot_key": "multi_ur5_rh5dg2_with_flange"
+  },
+  {
+    "task": "61_medicine_shoebox_pack",
+    "robot_key": "multi_panda_with_orca"
+  },
+  {
+    "task": "62_shoebox_accessory_pack",
+    "robot_key": "multi_xarm7_with_leap"
+  },
+  {
+    "task": "64_sports_ball_cup_sort",
+    "robot_key": "multi_panda_with_allegro"
+  },
+  {
+    "task": "67_faucet_cup_water_fill",
+    "robot_key": "multi_rm_65_with_revo2"
+  },
+  {
+    "task": "73_jigsaw_puzzle_assembly",
+    "robot_key": "multi_iiwa7_with_sharpa"
+  },
+  {
+    "task": "76_soup_serving",
+    "robot_key": "multi_ur5_shadow_hand_with_flange"
+  },
+  {
+    "task": "79_bimanual_piano_melody",
+    "robot_key": "multi_xarm7_with_ability"
+  },
+  {
+    "task": "80_gaming_desk_setup",
+    "robot_key": "multi_jaka_zu7_dexhand021_with_flange"
+  }
+]

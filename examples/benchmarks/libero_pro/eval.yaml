@@ -1,0 +1,6 @@
+weights: HorizonRobotics/HWM-0
+renderer: robosuite
+suite: true
+seed: 42
+episode_start: 0
+settle_steps: 10

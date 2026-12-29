@@ -1,0 +1,111 @@
+# Joint training starts from the mid-training backbone and a standalone history VLM.
+planner_init:
+  repo_id: HorizonRobotics/HWM-0-RoboDojo
+  revision: planner
+
+shared_dataset: &shared_dataset
+  lookback_frames: 30
+  instruction_augmentation:
+    stack_blocks: 0.5
+    classify_objects: 0.5
+
+# Optional: adapt the HWM-0 understanding VLM to compressed 20 s history.
+planner_training:
+  encode_chunk_size: 64
+  steps: 10000
+  save_interval: 500
+  global_batch: 512
+  micro_batch: 8
+  workers: 4
+  transition_weight: 2.0
+  learning_rate: 1.0e-05
+  warmup_ratio: 0.01
+  betas: [0.9, 0.999]
+  weight_decay: 0.01
+  sequence_packing:
+    planner_length: 5120
+    overflow_multiple: 256
+  dataset:
+    <<: *shared_dataset
+    full_history_probability: 0.5
+    history_jitter_probability: 0.0
+    color_jitter: {enabled: false}
+
+training:
+  action_loss_names:
+  - eef20
+  steps: 100000
+  save_interval: 2500
+  global_batch: 768
+  micro_batch: 24
+  learning_rate: 0.0001
+  warmup_ratio: 0.02
+  weight_decay: 1.0e-08
+  checkpoint_layers: 0
+  workers: 16
+  video_learning_rate: 1.0e-05
+  planner_learning_rate: 1.0e-05
+  subtask_weight: 0.005
+  transition_weight: 2.0
+  sequence_packing:
+    context_length: 7168
+    planner_length: 15616
+    overflow_multiple: 256
+  dataset:
+    <<: *shared_dataset
+    video_frames: 9
+    video_fps: 5
+    color_jitter:
+      enabled: true
+      p: 0.3
+      brightness: 0.3
+      contrast: 0.3
+      saturation: 0.3
+      gamma: 0.15
+    history_jitter_probability: 0.1
+    task_weights:
+      Build a tower using the wooden blocks and wooden boards.: 3.0
+      'Cover the blocks from left to right, remember their colors, then uncover them in the order: red, green, and blue.': 3.0
+      Insert and tighten each screw into the nut of the same color.: 3.0
+      Hold the pen holder with one hand, place all pens into it with the other hand, then put it back down.: 3.0
+      Fold the clothes neatly.: 3.0
+      Hang all the mugs on the mug rack.: 3.0
+      Insert the three tubes into the rack one by one.: 3.0
+      Wait for the opponent to discard a tile, then declare a kong with the matching tiles.: 3.0
+      Pick up two slices of bread, place them into the toaster, and press the lever down.: 3.0
+      Remember the first object on the conveyor, then pick the matching object when it appears again.: 3.0
+      Place all the objects into the box with their front sides facing left.: 3.0
+      Plug the charger into the power strip.: 3.0
+      Pour all the balls from the cup into the vase.: 3.0
+      Pour the liquid from the bottle into the cup.: 3.0
+      Pick up the bottles and throw them into the dustbin, using handover when needed.: 3.0
+      Arrange the five nesting dolls in a row from left to right, from smallest to largest.: 3.0
+      Stack the three blocks with different textures.: 3.0
+      Stack the three bowls together.: 3.0
+      Hang the headphones on the headphone stand, close the laptop, then place it into the vertical laptop stand.: 3.0
+      ? Press the two red buttons the required number of times according to the number cards, then press the blue button to confirm.
+      : 3.0
+      Swap the two blocks using the empty mat, pressing the button after each move.: 3.0
+      Pick up the broom, hand it over to the right hand, then use the dustpan to sweep the blocks.: 3.0
+      Pick up the two T-shaped blocks, swap their positions, and place them back with the correct orientations.: 3.0
+      Sort the objects by category into the three baskets.: 3.0
+      ? Place the alarm clock on the drawer, put the figurine on the stand, place the mouse on the mouse pad, and push the keyboard
+        into the frame.
+      : 3.0
+    base_to_camera:
+      - [0.0, -1.0, 0.0, 0.0]
+      - [-0.86602534, 0.0, -0.5000001, 0.30614105650000006]
+      - [0.5000001, 0.0, -0.86602534, 0.45025172989999995]
+      - [0.0, 0.0, 0.0, 1.0]
+
+policy:
+  model:
+    inference_numerics: explicit
+    noise_seed: 0
+    denoising_steps: 10
+    planner:
+      layers: [4, 8, 12, 16, 20, 24]
+      system_prompt: Identify the robot's next subtask for the upcoming action window using the visual history, the
+        current observation, and the task instruction. If the window contains multiple subtasks, describe them in
+        order.
+      encode_chunk_size: 128

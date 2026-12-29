@@ -1,0 +1,4 @@
+weights: HorizonRobotics/HWM-0-RoboDojo
+pythonpath: [".", "XPolicyLab"]
+seed: 0
+use_model_seed: true

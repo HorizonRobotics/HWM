@@ -1,0 +1,21 @@
+# HWM-0 post-training example. See the benchmark README for the data pack.
+training:
+  action_loss_names: [eef20, joint12]
+  steps: 50000
+  save_interval: 5000
+  global_batch: 256
+  micro_batch: 8
+  learning_rate: 1.0e-04
+  warmup_ratio: 0.04
+  weight_decay: 1.0e-08
+  checkpoint_layers: 16
+  workers: 12
+  dataset:
+    video_fps: 5
+    video_frames: 9
+
+policy:
+  model:
+    action:
+      specified_action_dim: 12
+    denoising_steps: 20

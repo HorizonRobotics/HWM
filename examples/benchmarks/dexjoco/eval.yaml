@@ -1,0 +1,5 @@
+weights: HorizonRobotics/HWM-0-DexJoCo
+renderer: "egl"
+suite: true
+seed: 0
+model_options: ["arms"]

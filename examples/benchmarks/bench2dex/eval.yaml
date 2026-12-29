@@ -1,0 +1,3 @@
+weights: HorizonRobotics/HWM-0-Bench2Dex
+suite: true
+model_options: ["robot"]

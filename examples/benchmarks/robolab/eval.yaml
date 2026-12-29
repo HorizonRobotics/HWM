@@ -1,0 +1,4 @@
+weights: HorizonRobotics/HWM-0-RoboLab
+seed: 0
+project_cwd: true
+pythonpath: []

@@ -1,0 +1,179 @@
+<?xml version="1.0"?>
+<!-- Kinematic excerpt of panda_allegro_right.xml at DexJoCo 8d23b0f. See LICENSE.dexjoco and LICENSE.wonik_allegro. -->
+<!-- Copyright (c) 2026 Dexjoco contributors -->
+<!-- Copyright (c) 2016, SimLab -->
+<robot name="dexjoco_allegro_right">
+  <link name="attachment_site_right" />
+  <link name="allegro_palm_right" />
+  <joint name="fixed_allegro_palm_right" type="fixed">
+    <parent link="attachment_site_right" />
+    <child link="allegro_palm_right" />
+    <origin xyz="0.05 0 0.03" rpy="3.14159265359 -1.57079632679 0" />
+  </joint>
+  <link name="ff_base_right" />
+  <joint name="ffj0_right" type="revolute">
+    <parent link="allegro_palm_right" />
+    <child link="ff_base_right" />
+    <origin xyz="0 0.0435 -0.001542" rpy="-0.0872665071755 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.47" upper="0.47" effort="1" velocity="1" />
+  </joint>
+  <link name="ff_proximal_right" />
+  <joint name="ffj1_right" type="revolute">
+    <parent link="ff_base_right" />
+    <child link="ff_proximal_right" />
+    <origin xyz="0 0 0.0164" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.196" upper="1.61" effort="1" velocity="1" />
+  </joint>
+  <link name="ff_medial_right" />
+  <joint name="ffj2_right" type="revolute">
+    <parent link="ff_proximal_right" />
+    <child link="ff_medial_right" />
+    <origin xyz="0 0 0.054" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.174" upper="1.709" effort="1" velocity="1" />
+  </joint>
+  <link name="ff_distal_right" />
+  <joint name="ffj3_right" type="revolute">
+    <parent link="ff_medial_right" />
+    <child link="ff_distal_right" />
+    <origin xyz="0 0 0.0384" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.227" upper="1.618" effort="1" velocity="1" />
+  </joint>
+  <link name="ff_tip_right" />
+  <joint name="fixed_ff_tip_right" type="fixed">
+    <parent link="ff_distal_right" />
+    <child link="ff_tip_right" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mf_base_right" />
+  <joint name="mfj0_right" type="revolute">
+    <parent link="allegro_palm_right" />
+    <child link="mf_base_right" />
+    <origin xyz="0 0 0.0007" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.47" upper="0.47" effort="1" velocity="1" />
+  </joint>
+  <link name="mf_proximal_right" />
+  <joint name="mfj1_right" type="revolute">
+    <parent link="mf_base_right" />
+    <child link="mf_proximal_right" />
+    <origin xyz="0 0 0.0164" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.196" upper="1.61" effort="1" velocity="1" />
+  </joint>
+  <link name="mf_medial_right" />
+  <joint name="mfj2_right" type="revolute">
+    <parent link="mf_proximal_right" />
+    <child link="mf_medial_right" />
+    <origin xyz="0 0 0.054" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.174" upper="1.709" effort="1" velocity="1" />
+  </joint>
+  <link name="mf_distal_right" />
+  <joint name="mfj3_right" type="revolute">
+    <parent link="mf_medial_right" />
+    <child link="mf_distal_right" />
+    <origin xyz="0 0 0.0384" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.227" upper="1.618" effort="1" velocity="1" />
+  </joint>
+  <link name="mf_tip_right" />
+  <joint name="fixed_mf_tip_right" type="fixed">
+    <parent link="mf_distal_right" />
+    <child link="mf_tip_right" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="rf_base_right" />
+  <joint name="rfj0_right" type="revolute">
+    <parent link="allegro_palm_right" />
+    <child link="rf_base_right" />
+    <origin xyz="0 -0.0435 -0.001542" rpy="0.0872665071755 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.47" upper="0.47" effort="1" velocity="1" />
+  </joint>
+  <link name="rf_proximal_right" />
+  <joint name="rfj1_right" type="revolute">
+    <parent link="rf_base_right" />
+    <child link="rf_proximal_right" />
+    <origin xyz="0 0 0.0164" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.196" upper="1.61" effort="1" velocity="1" />
+  </joint>
+  <link name="rf_medial_right" />
+  <joint name="rfj2_right" type="revolute">
+    <parent link="rf_proximal_right" />
+    <child link="rf_medial_right" />
+    <origin xyz="0 0 0.054" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.174" upper="1.709" effort="1" velocity="1" />
+  </joint>
+  <link name="rf_distal_right" />
+  <joint name="rfj3_right" type="revolute">
+    <parent link="rf_medial_right" />
+    <child link="rf_distal_right" />
+    <origin xyz="0 0 0.0384" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.227" upper="1.618" effort="1" velocity="1" />
+  </joint>
+  <link name="rf_tip_right" />
+  <joint name="fixed_rf_tip_right" type="fixed">
+    <parent link="rf_distal_right" />
+    <child link="rf_tip_right" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="th_base_right" />
+  <joint name="thj0_right" type="revolute">
+    <parent link="allegro_palm_right" />
+    <child link="th_base_right" />
+    <origin xyz="-0.0182 0.019333 -0.045987" rpy="3.14159265359 -1.48352862076 1.57079632679" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.263" upper="1.396" effort="1" velocity="1" />
+  </joint>
+  <link name="th_proximal_right" />
+  <joint name="thj1_right" type="revolute">
+    <parent link="th_base_right" />
+    <child link="th_proximal_right" />
+    <origin xyz="-0.027 0.005 0.0399" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.105" upper="1.163" effort="1" velocity="1" />
+  </joint>
+  <link name="th_medial_right" />
+  <joint name="thj2_right" type="revolute">
+    <parent link="th_proximal_right" />
+    <child link="th_medial_right" />
+    <origin xyz="0 0 0.0177" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.189" upper="1.644" effort="1" velocity="1" />
+  </joint>
+  <link name="th_distal_right" />
+  <joint name="thj3_right" type="revolute">
+    <parent link="th_medial_right" />
+    <child link="th_distal_right" />
+    <origin xyz="0 0 0.0514" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.162" upper="1.719" effort="1" velocity="1" />
+  </joint>
+  <link name="th_tip_right" />
+  <joint name="fixed_th_tip_right" type="fixed">
+    <parent link="th_distal_right" />
+    <child link="th_tip_right" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <!-- Distal cap center of the upstream fingertip collision capsule. -->
+  <link name="ff_pad_right" />
+  <joint name="fixed_ff_pad_right" type="fixed">
+    <parent link="ff_tip_right" />
+    <child link="ff_pad_right" />
+    <origin xyz="0 0 0.029" />
+  </joint>
+  <!-- Distal cap center of the upstream fingertip collision capsule. -->
+  <link name="th_pad_right" />
+  <joint name="fixed_th_pad_right" type="fixed">
+    <parent link="th_tip_right" />
+    <child link="th_pad_right" />
+    <origin xyz="0 0 0.043" />
+  </joint>
+</robot>

@@ -1,0 +1,6 @@
+weights: HorizonRobotics/HWM-0-Robocasa365
+renderer: "robosuite"
+pythonpath: [".", "../robosuite"]
+project_cwd: true
+suite: true
+seed: 0

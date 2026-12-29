@@ -1,0 +1,5 @@
+weights: HorizonRobotics/HWM-0-RoboTwin
+project_cwd: true
+pythonpath: [".", "XPolicyLab"]
+suite: true
+seed: 0

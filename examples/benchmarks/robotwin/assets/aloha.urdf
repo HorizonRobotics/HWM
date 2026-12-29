@@ -1,0 +1,176 @@
+<!-- Forward kinematics only. Source: HWM-0-RoboTwin, robot/aloha.urdf, 048ff8e5c46e958fca1e6d93554d0869bca75978. -->
+<robot name="arx5_description">
+  <link name="footprint" />
+  <link name="fl_base_link" />
+  <joint name="fl_base_joint" type="fixed">
+    <origin xyz="0.233 0.3 0.7775" rpy="0.0 0.0 0.0" />
+    <parent link="footprint" />
+    <child link="fl_base_link" />
+    <axis xyz="0.0 0.0 1.0" />
+  </joint>
+  <link name="fl_link1" />
+  <joint name="fl_joint1" type="revolute">
+    <origin xyz="0 0 0.058" rpy="0 0 0" />
+    <parent link="fl_base_link" />
+    <child link="fl_link1" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link2" />
+  <joint name="fl_joint2" type="revolute">
+    <origin xyz="0.025013 0.00060169 0.042" rpy="-1.5707963267948966 0.0 0.0" />
+    <parent link="fl_link1" />
+    <child link="fl_link2" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link3" />
+  <joint name="fl_joint3" type="revolute">
+    <origin xyz="-0.26396 0.0 0.0044548" rpy="3.1415853071795863 0.015928 0.0" />
+    <parent link="fl_link2" />
+    <child link="fl_link3" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link4" />
+  <joint name="fl_joint4" type="revolute">
+    <origin xyz="0.246 0.06 -0.0002500000000000037" rpy="0.0 0.0 0.0" />
+    <parent link="fl_link3" />
+    <child link="fl_link4" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link5" />
+  <joint name="fl_joint5" type="revolute">
+    <origin xyz="0.06775 0.0855 0.0014999999999999948" rpy="1.5707963267948966 0.015928 0.0" />
+    <parent link="fl_link4" />
+    <child link="fl_link5" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link6" />
+  <joint name="fl_joint6" type="revolute">
+    <origin xyz="0.03095 0.0 0.0855" rpy="1.5707963267948966 7.3464102068933644e-06 1.5707963267948966" />
+    <parent link="fl_link5" />
+    <child link="fl_link6" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link7" />
+  <joint name="fl_joint7" type="prismatic">
+    <origin xyz="-0.024493 0.00010349000000000068 0.08457" rpy="0.0 -1.5707963267948966 0.0" />
+    <parent link="fl_link6" />
+    <child link="fl_link7" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="0" upper="0.04765" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link8" />
+  <joint name="fl_joint8" type="prismatic">
+    <origin xyz="0.024496 0.00010354000000000968 0.08457" rpy="-3.141592653589793 -1.5707963267948966 0.0" />
+    <parent link="fl_link6" />
+    <child link="fl_link8" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="0" upper="0.04765" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_base_link" />
+  <joint name="fr_base_joint" type="fixed">
+    <origin xyz="0.233 -0.3 0.7775" rpy="0.0 0.0 0.0" />
+    <parent link="footprint" />
+    <child link="fr_base_link" />
+    <axis xyz="0.0 0.0 1.0" />
+  </joint>
+  <link name="fr_link1" />
+  <joint name="fr_joint1" type="revolute">
+    <origin xyz="0 0 0.058" rpy="0 0 0" />
+    <parent link="fr_base_link" />
+    <child link="fr_link1" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_link2" />
+  <joint name="fr_joint2" type="revolute">
+    <origin xyz="0.025013 0.00060169 0.042" rpy="-1.5707963267948966 0.0 0.0" />
+    <parent link="fr_link1" />
+    <child link="fr_link2" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_link3" />
+  <joint name="fr_joint3" type="revolute">
+    <origin xyz="-0.26396 0.0 0.0044548" rpy="3.1415853071795863 0.015928 0.0" />
+    <parent link="fr_link2" />
+    <child link="fr_link3" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_link4" />
+  <joint name="fr_joint4" type="revolute">
+    <origin xyz="0.246 0.06 -0.0002500000000000037" rpy="0.0 0.0 0.0" />
+    <parent link="fr_link3" />
+    <child link="fr_link4" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_link5" />
+  <joint name="fr_joint5" type="revolute">
+    <origin xyz="0.06775 0.0855 0.0014999999999999948" rpy="1.5707963267948966 0.015928 0.0" />
+    <parent link="fr_link4" />
+    <child link="fr_link5" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_link6" />
+  <joint name="fr_joint6" type="revolute">
+    <origin xyz="0.03095 0.0 0.0855" rpy="1.5707963267948966 7.3464102068933644e-06 1.5707963267948966" />
+    <parent link="fr_link5" />
+    <child link="fr_link6" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_link7" />
+  <joint name="fr_joint7" type="prismatic">
+    <origin xyz="-0.024493 0.00010349000000000068 0.08457" rpy="0.0 -1.5707963267948966 0.0" />
+    <parent link="fr_link6" />
+    <child link="fr_link7" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="0" upper="0.04765" effort="100" velocity="1000" />
+  </joint>
+  <link name="fr_link8" />
+  <joint name="fr_joint8" type="prismatic">
+    <origin xyz="0.024496 0.00010354000000000968 0.08457" rpy="-3.141592653589793 -1.5707963267948966 0.0" />
+    <parent link="fr_link6" />
+    <child link="fr_link8" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="0" upper="0.04765" effort="100" velocity="1000" />
+  </joint>
+  <link name="fl_link6_tcp" />
+  <joint name="fl_link6_camera_mount_compat_joint" type="fixed">
+    <origin rpy="1.570796326794897 -1.5707963267948966 0.0" xyz="0.0 0.0 0.0" />
+    <parent link="fl_link6" />
+    <child link="fl_link6_camera_mount_compat" />
+  </joint>
+  <joint name="fl_link6_tcp_joint" type="fixed">
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.155" />
+    <parent link="fl_link6" />
+    <child link="fl_link6_tcp" />
+  </joint>
+  <link name="fr_link6_tcp" />
+  <joint name="fr_link6_camera_mount_compat_joint" type="fixed">
+    <origin rpy="1.570796326794897 -1.5707963267948966 0.0" xyz="0.0 0.0 0.0" />
+    <parent link="fr_link6" />
+    <child link="fr_link6_camera_mount_compat" />
+  </joint>
+  <joint name="fr_link6_tcp_joint" type="fixed">
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.155" />
+    <parent link="fr_link6" />
+    <child link="fr_link6_tcp" />
+  </joint>
+  <link name="fl_link6_camera_mount_compat" />
+  <link name="fr_link6_camera_mount_compat" />
+  <gazebo>
+    <urdf_align>
+      <rot_z joint="fl_joint6" degrees="270.0" />
+      <rot_z joint="fr_joint6" degrees="270.0" />
+    </urdf_align>
+  </gazebo>
+</robot>

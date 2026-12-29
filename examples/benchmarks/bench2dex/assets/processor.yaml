@@ -1,0 +1,29 @@
+interface:
+  benchmarks: [bench2dex]
+  cameras: 3
+  chunk_size: 32
+  action_hz: 20
+  control_hz: 20
+  execute_steps: 20
+  history:
+    stride: 20
+    frames: 8
+  state: &id001
+    format: bench2dex_eef20_private_hands_v1
+    size: 334
+    affine:
+    - indices: [0, 1, 2, 10, 11, 12]
+      center: [-0.18641483164949074, 0.0407089534252922, 0.4724370382034244, 0.1786463170746228, -0.013161093866000617,
+        0.6161145836724192]
+      scale: [0.1231311422410687, 0.11075567451258034, 0.25088933549776266, 0.17238344680378556, 0.1373049086855534,
+        0.31983880018326977]
+    - indices: [9, 19]
+      center: [0.5, 0.5]
+      scale: [0.5, 0.5]
+  action: *id001
+  robot: multi_ur5_rh56dfx_with_flange
+sample_defaults:
+  camera_description: The video is a synchronized composite of the chest camera, the left wrist camera, and the
+    right wrist camera. Main view on top, left wrist at bottom left, right wrist at bottom right.
+text:
+  sample_robot_embodiment: true
